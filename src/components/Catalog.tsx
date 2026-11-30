@@ -105,7 +105,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                   {showInteriorView ? (
                     <div className="w-full h-full flex items-center justify-center bg-gradient-to-b from-[#F3E8E8]/40 to-white p-2">
                       <MugVisualPreview
-                        photoUrl={prod.image}
+                        photoUrl={prod.portraitImage || prod.image}
                         petName={prod.petName}
                         interiorColor={currentColor}
                         colorLabel={currentColor.name[currentLang]}
@@ -224,7 +224,13 @@ export const Catalog: React.FC<CatalogProps> = ({
 
                     <button
                       type="button"
-                      onClick={() => onSelectForCustomizer(prod.petName, currentColor.id, prod.image)}
+                      onClick={() =>
+                        onSelectForCustomizer(
+                          prod.petName,
+                          currentColor.id,
+                          prod.portraitImage || prod.image
+                        )
+                      }
                       className="w-full flex items-center justify-center gap-1.5 py-2 px-3 text-[11px] font-bold text-[#1E324B] bg-[#EDF2F8] hover:bg-[#C3D1E2]/70 rounded-full transition-colors cursor-pointer"
                     >
                       <Wand2 className="w-3 h-3 text-[#3B5B82]" />
@@ -277,7 +283,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                     }`}
                   >
                     <MugVisualPreview
-                      photoUrl={comparingProduct.image}
+                      photoUrl={comparingProduct.portraitImage || comparingProduct.image}
                       petName={comparingProduct.petName}
                       interiorColor={col}
                       colorLabel={col.name[currentLang]}

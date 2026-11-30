@@ -74,7 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, onNavigate }) => {
             <div className="relative rounded-3xl overflow-hidden bg-white p-3 shadow-xl shadow-[#C3D1E2]/45 border border-[#C3D1E2]/80">
               {!imgError ? (
                 <img
-                  src="/src/assets/images/hero_petozzy_showcase_1794854515803.jpg"
+                  src="/images/galeria/hero-tazas-pastel.jpg"
                   alt="Col·lecció de tasses personalitzades Petozzy en tons pastel suaus"
                   className="w-full h-72 sm:h-96 lg:h-[400px] object-cover rounded-2xl"
                   referrerPolicy="no-referrer"

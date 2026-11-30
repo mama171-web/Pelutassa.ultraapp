@@ -38,7 +38,7 @@ export default function App() {
   }>({
     petName: 'Buddy',
     colorId: 'blau-cel',
-    photoUrl: '/src/assets/images/mug_buddy_golden_1794328863250.jpg',
+    photoUrl: '/images/mascotas/buddy-durmiendo.jpg',
   });
 
   // Shopping cart preloaded with one mug so visitors can test Checkout immediately
@@ -50,7 +50,7 @@ export default function App() {
       price: 15.90,
       interiorColor: PASTEL_COLORS[0],
       petName: 'Buddy',
-      photoUrl: '/src/assets/images/mug_buddy_golden_1794328863250.jpg',
+      photoUrl: '/images/tazas/taza-buddy.jpg',
       quantity: 1,
     },
   ]);

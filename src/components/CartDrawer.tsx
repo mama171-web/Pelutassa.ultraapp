@@ -94,7 +94,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 >
                   <div className="w-16 h-16 rounded-xl bg-white border border-[#C3D1E2] overflow-hidden shrink-0">
                     <img
-                      src={item.photoUrl || '/src/assets/images/mug_buddy_golden_1794328863250.jpg'}
+                      src={item.photoUrl || '/images/tazas/taza-buddy.jpg'}
                       alt={item.title}
                       className="w-full h-full object-cover"
                     />

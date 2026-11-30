@@ -79,7 +79,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       petName: firstItem?.petName || 'Mascota',
       mugTitle: firstItem?.title || 'Tassa Personalitzada Petozzy',
       interiorColor: firstItem?.interiorColor || PASTEL_COLORS[0],
-      photoUrl: firstItem?.photoUrl || '/src/assets/images/mug_buddy_golden_1794328863250.jpg',
+      photoUrl: firstItem?.photoUrl || '/images/tazas/taza-buddy.jpg',
       stage: 'preview_pending',
       destination: address.trim(),
       paymentMethod: paymentLabels[paymentMethod],
@@ -535,7 +535,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 {items.map((item) => (
                   <div key={item.cartId} className="flex items-center gap-3 text-xs">
                     <img
-                      src={item.photoUrl || '/src/assets/images/mug_buddy_golden_1794328863250.jpg'}
+                      src={item.photoUrl || '/images/tazas/taza-buddy.jpg'}
                       alt={item.title}
                       className="w-12 h-12 rounded-xl object-cover border border-[#C3D1E2] shrink-0"
                     />

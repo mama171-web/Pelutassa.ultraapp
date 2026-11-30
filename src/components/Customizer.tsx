@@ -1,8 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Upload, Check, ShoppingBag, Eye } from 'lucide-react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { Upload, Check, ShoppingBag, Eye, ZoomIn, Sparkles, MoveHorizontal, MoveVertical, RotateCcw } from 'lucide-react';
 import { Language, PastelColor, CartItem } from '../types';
 import { TRANSLATIONS, PASTEL_COLORS } from '../data/translations';
-import { MugVisualPreview } from './MugVisualPreview';
+import { MugVisualPreview, LivingRoomSceneId } from './MugVisualPreview';
 
 interface CustomizerProps {
   currentLang: Language;
@@ -12,22 +12,45 @@ interface CustomizerProps {
   presetPhotoUrl?: string;
 }
 
-const PRESET_PET_PHOTOS = [
+const PRESET_PET_PHOTOS: Array<{
+  name: string;
+  photo: string;
+  scene: LivingRoomSceneId;
+  focusX: number;
+  focusY: number;
+  pose: Record<Language, string>;
+}> = [
   {
     name: 'Buddy',
-    photo: '/src/assets/images/mug_buddy_golden_1794328863250.jpg',
+    photo: '/images/mascotas/buddy-durmiendo.jpg',
+    scene: 'oak',
+    focusX: 48,
+    focusY: 54,
+    pose: { ca: 'Dormint panxa amunt', pt: 'Dormindo de barriga', es: 'Durmiendo boca arriba' },
   },
   {
     name: 'Luna',
-    photo: '/src/assets/images/mug_luna_kitten_1794328863214.jpg',
+    photo: '/images/mascotas/luna-jugando.jpg',
+    scene: 'scandi',
+    focusX: 52,
+    focusY: 52,
+    pose: { ca: 'Jugant amb llana', pt: 'Brincando com lã', es: 'Jugando con ovillo' },
   },
   {
     name: 'Rocky',
-    photo: '/src/assets/images/mug_rocky_frenchie_1794328864159.jpg',
+    photo: '/images/mascotas/rocky-tumbado.jpg',
+    scene: 'walnut',
+    focusX: 50,
+    focusY: 48,
+    pose: { ca: 'Estirat al terra', pt: 'Espichado no chão', es: 'Tumbado en el suelo' },
   },
   {
     name: 'Daisy',
-    photo: '/src/assets/images/mug_daisy_cat_1794328864383.jpg',
+    photo: '/images/mascotas/daisy-panza-arriba.jpg',
+    scene: 'marble',
+    focusX: 50,
+    focusY: 56,
+    pose: { ca: 'Feta un croissant', pt: 'Enroladinha na manta', es: 'Panza arriba' },
   },
 ];
 
@@ -47,14 +70,85 @@ export const Customizer: React.FC<CustomizerProps> = ({
   );
   const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(presetPhotoUrl || null);
   const [selectedPresetIndex, setSelectedPresetIndex] = useState<number>(0);
+  const [selectedScene, setSelectedScene] = useState<LivingRoomSceneId>('oak');
+  const [photoZoom, setPhotoZoom] = useState<number>(1);
+  const [focusX, setFocusX] = useState<number>(PRESET_PET_PHOTOS[0].focusX);
+  const [focusY, setFocusY] = useState<number>(PRESET_PET_PHOTOS[0].focusY);
+  const [isAutoFraming, setIsAutoFraming] = useState<boolean>(false);
   const [isAdded, setIsAdded] = useState(false);
+
+  const runSmartAutoFrame = useCallback(async (srcUrl: string) => {
+    setIsAutoFraming(true);
+    try {
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.crossOrigin = 'anonymous';
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = srcUrl;
+      });
+
+      const isVertical = img.naturalHeight > img.naturalWidth * 1.08;
+      // Instant aspect-aware baseline before AI refinement arrives
+      setFocusX(50);
+      setFocusY(isVertical ? 36 : 48);
+      setPhotoZoom(1);
+
+      const maxDim = 512;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(64, Math.round(img.naturalWidth * scale));
+      const h = Math.max(64, Math.round(img.naturalHeight * scale));
+      const tmp = document.createElement('canvas');
+      tmp.width = w;
+      tmp.height = h;
+      const ctx = tmp.getContext('2d');
+      if (!ctx) return;
+
+      ctx.drawImage(img, 0, 0, w, h);
+      const base64 = tmp.toDataURL('image/jpeg', 0.82).split(',')[1] || '';
+      if (!base64) return;
+
+      const res = await fetch('/api/pet-focus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageBase64: base64, mimeType: 'image/jpeg' }),
+      });
+      if (!res.ok) return;
+
+      const data = (await res.json()) as {
+        detected?: boolean;
+        focusX?: number;
+        focusY?: number;
+        recommendedZoom?: number;
+      };
+      if (data.detected) {
+        if (typeof data.focusX === 'number') setFocusX(data.focusX);
+        if (typeof data.focusY === 'number') setFocusY(data.focusY);
+        if (typeof data.recommendedZoom === 'number') setPhotoZoom(data.recommendedZoom);
+      }
+    } catch {
+      // Keep aspect-aware defaults quietly
+    } finally {
+      setIsAutoFraming(false);
+    }
+  }, []);
 
   useEffect(() => {
     setPetName(presetPetName);
     const foundColor = PASTEL_COLORS.find((c) => c.id === presetColorId);
     if (foundColor) setSelectedColor(foundColor);
-    if (presetPhotoUrl) setUploadedPhotoUrl(presetPhotoUrl);
-  }, [presetPetName, presetColorId, presetPhotoUrl]);
+    if (presetPhotoUrl) {
+      setUploadedPhotoUrl(presetPhotoUrl);
+      const matched = PRESET_PET_PHOTOS.find((p) => p.photo === presetPhotoUrl);
+      if (matched) {
+        setFocusX(matched.focusX);
+        setFocusY(matched.focusY);
+        setPhotoZoom(1);
+      } else {
+        void runSmartAutoFrame(presetPhotoUrl);
+      }
+    }
+  }, [presetPetName, presetColorId, presetPhotoUrl, runSmartAutoFrame]);
 
   const activePhoto = uploadedPhotoUrl || PRESET_PET_PHOTOS[selectedPresetIndex].photo;
 
@@ -63,13 +157,19 @@ export const Customizer: React.FC<CustomizerProps> = ({
       const file = e.target.files[0];
       const url = URL.createObjectURL(file);
       setUploadedPhotoUrl(url);
+      void runSmartAutoFrame(url);
     }
   };
 
   const handleSelectPreset = (idx: number) => {
+    const preset = PRESET_PET_PHOTOS[idx];
     setSelectedPresetIndex(idx);
     setUploadedPhotoUrl(null);
-    setPetName(PRESET_PET_PHOTOS[idx].name);
+    setPetName(preset.name);
+    setSelectedScene(preset.scene);
+    setFocusX(preset.focusX);
+    setFocusY(preset.focusY);
+    setPhotoZoom(1);
   };
 
   const handleAddToCart = () => {
@@ -77,7 +177,7 @@ export const Customizer: React.FC<CustomizerProps> = ({
       cartId: `custom-${selectedColor.id}-${Date.now()}`,
       productId: 'tassa-personalitzada',
       title: `Tassa ${petName || 'Mascota'} (${selectedColor.name[currentLang]})`,
-      price: 15.90,
+      price: 15.9,
       interiorColor: selectedColor,
       petName: petName.trim() || 'Mascota',
       photoUrl: activePhoto,
@@ -104,29 +204,54 @@ export const Customizer: React.FC<CustomizerProps> = ({
         ? 'Foto cargada (haz clic para cambiar)'
         : 'Foto carregada (fes clic per canviar)';
 
+  const zoomLabel =
+    currentLang === 'pt' ? 'Zoom' : currentLang === 'es' ? 'Zoom' : 'Zoom';
+  const framingTitle =
+    currentLang === 'pt'
+      ? 'Enquadramento adaptado à sua foto'
+      : currentLang === 'es'
+        ? 'Encuadre adaptado según tu foto'
+        : 'Enquadrament adaptat a la teva foto';
+  const autoCenterLabel =
+    currentLang === 'pt'
+      ? isAutoFraming
+        ? 'Ajustando...'
+        : 'Centralizar pet'
+      : currentLang === 'es'
+        ? isAutoFraming
+          ? 'Ajustando...'
+          : 'Centrar mascota'
+        : isAutoFraming
+          ? 'Ajustant...'
+          : 'Centrar mascota';
+  const horizLabel =
+    currentLang === 'pt' ? 'Esquerda / Direita' : currentLang === 'es' ? 'Izquierda / Derecha' : 'Esquerra / Dreta';
+  const vertLabel =
+    currentLang === 'pt' ? 'Cima / Baixo' : currentLang === 'es' ? 'Arriba / Abajo' : 'Dalt / Baix';
+
   return (
-    <section className="py-12 lg:py-20 bg-[#F7F9FC] min-h-[75vh]">
+    <section className="py-12 lg:py-16 bg-[#F3E8E8]/40 min-h-[75vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#3B5B82] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#8E759E] mb-2">
             {t.customizer.kicker}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E324B] tracking-tight mb-3 text-balance">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#17284E] tracking-tight mb-3 text-balance">
             {t.customizer.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
+          <p className="text-sm sm:text-base text-[#17284E]/75 leading-relaxed font-medium">
             {t.customizer.subtitle}
           </p>
         </div>
 
-        {/* 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Controls (7 cols) */}
-          <div className="lg:col-span-7 space-y-6">
+        {/* 2-Column Layout (Balanced 6/6 so the Mug Preview is huge and crystal clear) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Controls (6 cols) */}
+          <div className="lg:col-span-6 space-y-6">
             {/* Step 1: Photo */}
-            <div className="bg-white p-6 rounded-3xl border border-[#C3D1E2] shadow-xs space-y-4">
-              <h2 className="text-sm font-bold text-[#1E324B] uppercase tracking-wider">
+            <div className="bg-white p-6 rounded-3xl border border-[#D3C7DE] shadow-xs space-y-4">
+              <h2 className="text-sm font-bold text-[#17284E] uppercase tracking-wider">
                 {t.customizer.uploadTitle}
               </h2>
 
@@ -142,21 +267,21 @@ export const Customizer: React.FC<CustomizerProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`w-full flex items-center justify-center gap-2.5 py-4 px-4 rounded-2xl border-2 border-dashed transition-all cursor-pointer ${
                   uploadedPhotoUrl
-                    ? 'border-[#243B53] bg-[#EDF2F8] text-[#1E324B] font-bold'
-                    : 'border-[#C3D1E2] hover:border-[#243B53] hover:bg-[#F7F9FC] text-slate-700 font-semibold'
+                    ? 'border-[#8E759E] bg-[#F3E8E8]/50 text-[#17284E] font-bold'
+                    : 'border-[#D3C7DE] hover:border-[#8E759E] hover:bg-[#F3E8E8]/35 text-[#17284E] font-semibold'
                 }`}
               >
-                <Upload className="w-4 h-4 text-[#3B5B82]" />
+                <Upload className="w-4 h-4 text-[#8E759E]" />
                 <span className="text-xs">
                   {uploadedPhotoUrl ? uploadedLabel : t.customizer.uploadBtn}
                 </span>
               </button>
 
               <div>
-                <p className="text-xs font-semibold text-slate-500 mb-2">
+                <p className="text-xs font-semibold text-[#17284E]/70 mb-2">
                   {exampleLabel}
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {PRESET_PET_PHOTOS.map((pet, idx) => {
                     const isSelected = !uploadedPhotoUrl && selectedPresetIndex === idx;
                     return (
@@ -164,29 +289,128 @@ export const Customizer: React.FC<CustomizerProps> = ({
                         key={pet.name}
                         type="button"
                         onClick={() => handleSelectPreset(idx)}
-                        className={`flex items-center gap-2 p-2 rounded-2xl border text-left transition-all cursor-pointer ${
+                        className={`flex items-center gap-2.5 p-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#243B53] bg-[#EDF2F8] text-[#1E324B] font-bold'
-                            : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                            ? 'border-[#8E759E] bg-[#F3E8E8]/60 text-[#17284E] ring-1 ring-[#8E759E]'
+                            : 'border-[#D3C7DE]/70 hover:bg-[#F3E8E8]/30 text-[#17284E]'
                         }`}
                       >
                         <img
                           src={pet.photo}
                           alt={pet.name}
-                          className="w-8 h-8 rounded-full object-cover shrink-0"
+                          className="w-10 h-10 rounded-xl object-cover shrink-0 border border-[#D3C7DE]/60"
                           referrerPolicy="no-referrer"
                         />
-                        <span className="text-xs truncate">{pet.name}</span>
+                        <div className="min-w-0">
+                          <p className="text-xs font-extrabold truncate">{pet.name}</p>
+                          <p className="text-[10px] font-semibold text-[#8E759E] truncate">
+                            {pet.pose[currentLang]}
+                          </p>
+                        </div>
                       </button>
                     );
                   })}
                 </div>
               </div>
+
+              {/* Smart Adaptive Photo Framing Controls */}
+              <div className="pt-4 border-t border-[#D3C7DE]/50 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#17284E] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#8E759E]" />
+                    {framingTitle}
+                  </span>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void runSmartAutoFrame(activePhoto)}
+                      disabled={isAutoFraming}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F3E8E8]/70 hover:bg-[#D3C7DE]/60 text-[#17284E] border border-[#D3C7DE] transition-colors cursor-pointer disabled:opacity-60"
+                    >
+                      <Sparkles className="w-3 h-3 text-[#8E759E]" />
+                      <span>{autoCenterLabel}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFocusX(50);
+                        setFocusY(48);
+                        setPhotoZoom(1);
+                      }}
+                      className="p-1.5 rounded-full text-[#17284E]/70 hover:text-[#17284E] hover:bg-[#F3E8E8] transition-colors cursor-pointer"
+                      aria-label="Restablir encuadre"
+                      title="Restablir"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="bg-[#F3E8E8]/30 p-2.5 rounded-xl border border-[#D3C7DE]/50">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#17284E]/80 mb-1">
+                      <span className="flex items-center gap-1">
+                        <ZoomIn className="w-3 h-3 text-[#8E759E]" />
+                        {zoomLabel}
+                      </span>
+                      <span className="font-mono text-[#8E759E]">{photoZoom.toFixed(2)}x</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="1"
+                      max="1.6"
+                      step="0.05"
+                      value={photoZoom}
+                      onChange={(e) => setPhotoZoom(parseFloat(e.target.value))}
+                      className="w-full accent-[#8E759E] cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="bg-[#F3E8E8]/30 p-2.5 rounded-xl border border-[#D3C7DE]/50">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#17284E]/80 mb-1">
+                      <span className="flex items-center gap-1 truncate">
+                        <MoveHorizontal className="w-3 h-3 text-[#8E759E] shrink-0" />
+                        <span className="truncate">{horizLabel}</span>
+                      </span>
+                      <span className="font-mono text-[#8E759E]">{focusX}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="15"
+                      max="85"
+                      step="1"
+                      value={focusX}
+                      onChange={(e) => setFocusX(parseInt(e.target.value, 10))}
+                      className="w-full accent-[#8E759E] cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="bg-[#F3E8E8]/30 p-2.5 rounded-xl border border-[#D3C7DE]/50">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#17284E]/80 mb-1">
+                      <span className="flex items-center gap-1 truncate">
+                        <MoveVertical className="w-3 h-3 text-[#8E759E] shrink-0" />
+                        <span className="truncate">{vertLabel}</span>
+                      </span>
+                      <span className="font-mono text-[#8E759E]">{focusY}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="15"
+                      max="85"
+                      step="1"
+                      value={focusY}
+                      onChange={(e) => setFocusY(parseInt(e.target.value, 10))}
+                      className="w-full accent-[#8E759E] cursor-pointer"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* Step 2: Name */}
-            <div className="bg-white p-6 rounded-3xl border border-[#C3D1E2] shadow-xs">
-              <h2 className="text-sm font-bold text-[#1E324B] uppercase tracking-wider mb-3">
+            <div className="bg-white p-6 rounded-3xl border border-[#D3C7DE] shadow-xs">
+              <h2 className="text-sm font-bold text-[#17284E] uppercase tracking-wider mb-3">
                 {t.customizer.nameTitle}
               </h2>
               <input
@@ -195,17 +419,17 @@ export const Customizer: React.FC<CustomizerProps> = ({
                 value={petName}
                 onChange={(e) => setPetName(e.target.value)}
                 placeholder={t.customizer.namePlaceholder}
-                className="w-full px-4 py-3 text-base rounded-2xl border border-[#C3D1E2] focus:outline-none focus:ring-2 focus:ring-[#243B53] font-bold text-[#1E324B] bg-[#F7F9FC]"
+                className="w-full px-4 py-3 text-base rounded-2xl border border-[#D3C7DE] focus:outline-none focus:ring-2 focus:ring-[#8E759E] font-bold text-[#17284E] bg-[#F3E8E8]/35"
               />
             </div>
 
             {/* Step 3: Pastel Interior */}
-            <div className="bg-white p-6 rounded-3xl border border-[#C3D1E2] shadow-xs">
+            <div className="bg-white p-6 rounded-3xl border border-[#D3C7DE] shadow-xs">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-bold text-[#1E324B] uppercase tracking-wider">
+                <h2 className="text-sm font-bold text-[#17284E] uppercase tracking-wider">
                   {t.customizer.colorTitle}
                 </h2>
-                <span className="text-xs font-bold text-[#3B5B82]">
+                <span className="text-xs font-bold text-[#8E759E]">
                   {selectedColor.name[currentLang]}
                 </span>
               </div>
@@ -219,8 +443,8 @@ export const Customizer: React.FC<CustomizerProps> = ({
                       onClick={() => setSelectedColor(col)}
                       className={`flex items-center gap-2 px-3.5 py-2 rounded-2xl border text-xs font-bold transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#243B53] bg-[#EDF2F8] text-[#1E324B] ring-1 ring-[#243B53]'
-                          : 'border-slate-200 hover:border-[#C3D1E2] text-slate-700 bg-white'
+                          ? 'border-[#8E759E] bg-[#F3E8E8]/60 text-[#17284E] ring-1 ring-[#8E759E]'
+                          : 'border-[#D3C7DE]/80 hover:border-[#8E759E] text-[#17284E] bg-white'
                       }`}
                     >
                       <span
@@ -235,11 +459,11 @@ export const Customizer: React.FC<CustomizerProps> = ({
             </div>
           </div>
 
-          {/* Live Preview Stage (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="w-full max-w-sm bg-white rounded-3xl p-6 border border-[#C3D1E2] shadow-lg shadow-[#C3D1E2]/30">
-              <div className="text-center mb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#3B5B82]">
+          {/* Live Preview Stage (6 cols, large sticky showcase) */}
+          <div className="lg:col-span-6 lg:sticky lg:top-24 flex flex-col items-center">
+            <div className="w-full max-w-xl bg-white rounded-3xl p-5 sm:p-6 border border-[#D3C7DE] shadow-xl shadow-[#D3C7DE]/40">
+              <div className="text-center mb-2.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#8E759E]">
                   {t.customizer.previewTitle}
                 </span>
               </div>
@@ -250,20 +474,26 @@ export const Customizer: React.FC<CustomizerProps> = ({
                 interiorColor={selectedColor}
                 colorLabel={selectedColor.name[currentLang]}
                 size="lg"
+                scene={selectedScene}
+                onSceneChange={setSelectedScene}
+                currentLang={currentLang}
+                photoZoom={photoZoom}
+                focusX={focusX}
+                focusY={focusY}
               />
 
               {/* Digital Preview Guarantee Box */}
-              <div className="mt-4 p-3 rounded-2xl bg-[#EDF2F8] border border-[#C3D1E2] flex items-start gap-2.5 text-[11px] text-[#1E324B] font-medium">
-                <Eye className="w-4 h-4 text-[#3B5B82] shrink-0 mt-0.5" />
+              <div className="mt-4 p-3 rounded-2xl bg-[#C3D1E2]/30 border border-[#C3D1E2] flex items-start gap-2.5 text-[11px] text-[#17284E] font-medium">
+                <Eye className="w-4 h-4 text-[#8E759E] shrink-0 mt-0.5" />
                 <span>{t.customizer.guaranteeNote}</span>
               </div>
 
-              <div className="pt-4 border-t border-slate-100 mt-4 space-y-3">
+              <div className="pt-4 border-t border-[#D3C7DE]/40 mt-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-500">
+                  <span className="text-xs font-semibold text-[#17284E]/70">
                     {t.customizer.priceNotice}
                   </span>
-                  <span className="text-lg font-extrabold text-[#1E324B] font-mono tabular-nums">
+                  <span className="text-lg font-extrabold text-[#17284E] font-mono tabular-nums">
                     15,90 €
                   </span>
                 </div>
@@ -280,7 +510,7 @@ export const Customizer: React.FC<CustomizerProps> = ({
                     </>
                   ) : (
                     <>
-                      <ShoppingBag className="w-4 h-4 text-[#C3D1E2]" />
+                      <ShoppingBag className="w-4 h-4 text-[#F3E8E8]" />
                       <span>{t.customizer.addToCartBtn}</span>
                     </>
                   )}
@@ -291,12 +521,12 @@ export const Customizer: React.FC<CustomizerProps> = ({
         </div>
 
         {/* Side-by-Side 5 Interior Color Visual Comparator */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#C3D1E2] shadow-xs">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D3C7DE] shadow-xs">
           <div className="text-center max-w-2xl mx-auto mb-6">
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#1E324B]">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#17284E]">
               {t.customizer.compareTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium mt-1">
+            <p className="text-xs sm:text-sm text-[#17284E]/75 font-medium mt-1">
               {t.customizer.compareSubtitle}
             </p>
           </div>
@@ -311,8 +541,8 @@ export const Customizer: React.FC<CustomizerProps> = ({
                   onClick={() => setSelectedColor(col)}
                   className={`p-3 rounded-2xl border flex flex-col items-center text-center transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#EDF2F8] border-[#243B53] ring-1 ring-[#243B53] shadow-xs'
-                      : 'bg-[#F7F9FC] border-[#C3D1E2]/70 hover:bg-white'
+                      ? 'bg-[#F3E8E8]/60 border-[#8E759E] ring-1 ring-[#8E759E] shadow-xs'
+                      : 'bg-[#F3E8E8]/25 border-[#D3C7DE]/70 hover:bg-white'
                   }`}
                 >
                   <MugVisualPreview
@@ -321,13 +551,15 @@ export const Customizer: React.FC<CustomizerProps> = ({
                     interiorColor={col}
                     colorLabel={col.name[currentLang]}
                     size="mini"
+                    focusX={focusX}
+                    focusY={focusY}
                   />
                   <div className="mt-2 flex items-center gap-1.5">
                     <span
                       className="w-3 h-3 rounded-full border border-black/15 shrink-0"
                       style={{ backgroundColor: col.hex }}
                     />
-                    <span className="text-xs font-bold text-[#1E324B]">
+                    <span className="text-xs font-bold text-[#17284E]">
                       {col.name[currentLang]}
                     </span>
                   </div>

@@ -39,7 +39,7 @@ export const PetozzyLogo: React.FC<PetozzyLogoProps> = ({
           }`}
         >
           <img
-            src="/assets/aistudio/1_7dd131f8.png"
+            src="/images/marca/logo-taza.png"
             alt="Logotip oficial de Petozzy"
             className="w-full h-full object-contain scale-[1.68] origin-[50%_43.8%]"
             referrerPolicy="no-referrer"

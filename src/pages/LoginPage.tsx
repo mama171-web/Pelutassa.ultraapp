@@ -171,7 +171,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ currentLang, onNavigate, o
               <div className="p-4 rounded-2xl bg-[#EDF2F8] border border-[#C3D1E2] flex flex-col items-center text-center">
                 <div className="w-16 h-16 rounded-xl overflow-hidden bg-white mb-2 shadow-xs">
                   <img
-                    src="/src/assets/images/mug_buddy_golden_1794328863250.jpg"
+                    src="/images/tazas/taza-buddy.jpg"
                     alt="Buddy"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
@@ -191,7 +191,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ currentLang, onNavigate, o
               <div className="p-4 rounded-2xl bg-[#EDF2F8] border border-[#C3D1E2] flex flex-col items-center text-center">
                 <div className="w-16 h-16 rounded-xl overflow-hidden bg-white mb-2 shadow-xs">
                   <img
-                    src="/src/assets/images/mug_luna_kitten_1794328863214.jpg"
+                    src="/images/tazas/taza-luna.jpg"
                     alt="Luna"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"

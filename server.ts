@@ -51,9 +51,9 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '6mb' }));
 
-  app.post('/api/segment-pet', async (req, res) => {
+  app.post('/api/pet-focus', async (req, res) => {
     if (!process.env.GEMINI_API_KEY) {
-      return res.json({ detected: false, contour: [] });
+      return res.json({ detected: false, focusX: 50, focusY: 44, recommendedZoom: 1 });
     }
 
     try {
@@ -63,7 +63,7 @@ async function startServer() {
       };
 
       if (!imageBase64 || imageBase64.length < 32) {
-        return res.status(400).json({ detected: false, contour: [] });
+        return res.status(400).json({ detected: false, focusX: 50, focusY: 44, recommendedZoom: 1 });
       }
 
       const response = await ai.models.generateContent({
@@ -76,7 +76,7 @@ async function startServer() {
             },
           },
           {
-            text: 'Locate the main pet (dog or cat) in this photo for printing cleanly onto a white ceramic mug with the background completely removed. Return a tight bounding box and a clockwise 14-point outer polygon contour following the pet head, ears, cheeks, and upper chest/shoulders, excluding all background (wall, sofa, grass, floor, furniture). All coordinates must be integers normalized to 0..1000.',
+            text: 'Find the main pet (dog or cat) in this photo so it is centered nicely on a ceramic mug print without cutting off ears or face. Return integer bounding box (0..1000) for the pet and focal center coordinates focusX (0..100 left-to-right) and focusY (0..100 top-to-bottom, biased slightly toward head/eyes if vertical), plus recommendedZoom (1.0 if pet already fills frame well, up to 1.35 if pet is small/far away).',
           },
         ],
         config: {
@@ -86,62 +86,34 @@ async function startServer() {
             type: Type.OBJECT,
             properties: {
               detected: { type: Type.BOOLEAN },
-              bbox: {
-                type: Type.OBJECT,
-                properties: {
-                  ymin: { type: Type.INTEGER },
-                  xmin: { type: Type.INTEGER },
-                  ymax: { type: Type.INTEGER },
-                  xmax: { type: Type.INTEGER },
-                },
-                required: ['ymin', 'xmin', 'ymax', 'xmax'],
-              },
-              contour: {
-                type: Type.ARRAY,
-                items: {
-                  type: Type.OBJECT,
-                  properties: {
-                    x: { type: Type.INTEGER },
-                    y: { type: Type.INTEGER },
-                  },
-                  required: ['x', 'y'],
-                },
-              },
+              focusX: { type: Type.NUMBER },
+              focusY: { type: Type.NUMBER },
+              recommendedZoom: { type: Type.NUMBER },
             },
-            required: ['detected', 'contour'],
+            required: ['detected', 'focusX', 'focusY', 'recommendedZoom'],
           },
         },
       });
 
-      const raw = (response.text ?? '{}').trim();
-      const parsed = JSON.parse(raw) as {
+      const parsed = JSON.parse((response.text ?? '{}').trim()) as {
         detected?: boolean;
-        bbox?: { ymin: number; xmin: number; ymax: number; xmax: number };
-        contour?: Array<{ x: number; y: number }>;
+        focusX?: number;
+        focusY?: number;
+        recommendedZoom?: number;
       };
 
-      const validContour = Array.isArray(parsed.contour)
-        ? parsed.contour
-            .filter(
-              (pt) =>
-                typeof pt?.x === 'number' &&
-                typeof pt?.y === 'number' &&
-                Number.isFinite(pt.x) &&
-                Number.isFinite(pt.y)
-            )
-            .map((pt) => ({
-              x: Math.max(0, Math.min(1000, pt.x)),
-              y: Math.max(0, Math.min(1000, pt.y)),
-            }))
-        : [];
-
+      const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
       return res.json({
-        detected: Boolean(parsed.detected && validContour.length >= 5),
-        bbox: parsed.bbox || null,
-        contour: validContour,
+        detected: Boolean(parsed.detected),
+        focusX: typeof parsed.focusX === 'number' ? clamp(Math.round(parsed.focusX), 15, 85) : 50,
+        focusY: typeof parsed.focusY === 'number' ? clamp(Math.round(parsed.focusY), 15, 85) : 44,
+        recommendedZoom:
+          typeof parsed.recommendedZoom === 'number'
+            ? clamp(Number(parsed.recommendedZoom.toFixed(2)), 1, 1.35)
+            : 1,
       });
     } catch {
-      return res.json({ detected: false, contour: [] });
+      return res.json({ detected: false, focusX: 50, focusY: 44, recommendedZoom: 1 });
     }
   });
 
@@ -366,7 +338,7 @@ Reglas de inteligencia avanzada:
 
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);

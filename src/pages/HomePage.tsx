@@ -147,7 +147,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </p>
                   <button
                     type="button"
-                    onClick={() => onSelectForCustomizer(prod.petName, colorObj.id, prod.image)}
+                    onClick={() =>
+                      onSelectForCustomizer(
+                        prod.petName,
+                        colorObj.id,
+                        prod.portraitImage || prod.image
+                      )
+                    }
                     className="mt-auto w-full py-2.5 px-4 text-xs font-bold text-[#1E324B] bg-[#EDF2F8] hover:bg-[#C3D1E2]/70 rounded-full transition-colors cursor-pointer"
                   >
                     {t.catalog.customizeYours}

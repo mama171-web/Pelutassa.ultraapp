@@ -8,17 +8,17 @@ interface BrandWelcomeBannerProps {
 
 const BANNER_BY_LANG: Record<Language, { src: string; alt: string; slogan: string }> = {
   ca: {
-    src: '/assets/aistudio/image_205564d0.png',
+    src: '/images/marca/banner-ca.png',
     alt: 'PETOZZY · Dissenyem records que abracen allò que més estimes',
     slogan: 'Dissenyem records que abracen allò que més estimes',
   },
   es: {
-    src: '/assets/aistudio/image_39eb2133.png',
+    src: '/images/marca/banner-es.png',
     alt: 'PETOZZY · Diseñamos recuerdos que abrazan lo que más amas',
     slogan: 'Diseñamos recuerdos que abrazan lo que más amas',
   },
   pt: {
-    src: '/assets/aistudio/image_af5bed9a.png',
+    src: '/images/marca/banner-pt.png',
     alt: 'PETOZZY · Desenhamos lembranças que abraçam o que você mais ama.',
     slogan: 'Desenhamos lembranças que abraçam o que você mais ama.',
   },
@@ -44,7 +44,7 @@ export const BrandWelcomeBanner: React.FC<BrandWelcomeBannerProps> = ({
             aria-label="Petozzy Inici"
           >
             <img
-              src="/assets/aistudio/1_7dd131f8.png"
+              src="/images/marca/logo-taza.png"
               alt="Tassa Petozzy"
               className="absolute max-w-none w-[225%] h-[225%] left-1/2 -translate-x-1/2 -top-[40%] mix-blend-multiply brightness-110 contrast-105"
               referrerPolicy="no-referrer"
