@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { Language, ContactFormData } from '../types';
 import { TRANSLATIONS, PASTEL_COLORS } from '../data/translations';
 import { PetozzyLogo } from './PetozzyLogo';
@@ -7,6 +7,29 @@ import { PetozzyLogo } from './PetozzyLogo';
 interface ContactProps {
   currentLang: Language;
 }
+
+type ContactTopic = 'general' | 'design' | 'order' | 'gift';
+
+const TOPIC_OPTIONS: Record<Language, { id: ContactTopic; label: string }[]> = {
+  ca: [
+    { id: 'general', label: 'Consulta general' },
+    { id: 'design', label: 'Dubtes amb la foto o disseny' },
+    { id: 'order', label: 'Ajuda amb una comanda (PTZ)' },
+    { id: 'gift', label: 'Regals o encàrrecs especials' },
+  ],
+  es: [
+    { id: 'general', label: 'Consulta general' },
+    { id: 'design', label: 'Dudas con la foto o diseño' },
+    { id: 'order', label: 'Ayuda con un pedido (PTZ)' },
+    { id: 'gift', label: 'Regalos o encargos especiales' },
+  ],
+  pt: [
+    { id: 'general', label: 'Dúvida geral' },
+    { id: 'design', label: 'Ajuda com a foto ou design' },
+    { id: 'order', label: 'Ajuda com um pedido (PTZ)' },
+    { id: 'gift', label: 'Presentes ou encomendas especiais' },
+  ],
+};
 
 export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
   const t = TRANSLATIONS[currentLang];
@@ -18,15 +41,23 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
     selectedColorId: 'blau-cel',
     message: '',
   });
+  const [topic, setTopic] = useState<ContactTopic>('general');
+  const [phone, setPhone] = useState('');
+  const [orderCode, setOrderCode] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const topicLabels = TOPIC_OPTIONS[currentLang];
+  const activeTopicLabel = topicLabels.find((item) => item.id === topic)?.label || topic;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim()) return;
 
     setIsSubmitting(true);
+    setErrorMsg(null);
     try {
       const response = await fetch('https://formspree.io/f/mqpqwwap', {
         method: 'POST',
@@ -35,8 +66,12 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
           'Accept': 'application/json',
         },
         body: JSON.stringify({
+          _subject: `[Petozzy Contacte] ${activeTopicLabel} · ${formData.name}`,
+          topic: activeTopicLabel,
           name: formData.name,
           email: formData.email,
+          phone: phone.trim() || undefined,
+          orderCode: orderCode.trim() || undefined,
           petName: formData.petName,
           selectedColor: formData.selectedColorId,
           message: formData.message,
@@ -46,11 +81,23 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
       if (response.ok) {
         setSubmitted(true);
       } else {
-        setSubmitted(true);
+        setErrorMsg(
+          currentLang === 'pt'
+            ? 'Não foi possível enviar a mensagem. Tenta novamente em alguns instantes.'
+            : currentLang === 'es'
+              ? 'No se ha podido enviar el mensaje. Inténtalo de nuevo en unos instantes.'
+              : 'No s’ha pogut enviar el missatge. Torna-ho a intentar d’aquí a uns instants.'
+        );
       }
     } catch (err) {
       console.error('Error submitting form to Formspree:', err);
-      setSubmitted(true);
+      setErrorMsg(
+        currentLang === 'pt'
+          ? 'Erro de ligação ao enviar o formulário. Verifica a tua ligação e tenta novamente.'
+          : currentLang === 'es'
+            ? 'Error de conexión al enviar el formulario. Comprueba tu conexión e inténtalo de nuevo.'
+            : 'Error de connexió en enviar el formulari. Comprova la connexió i torna-ho a intentar.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -64,8 +111,19 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
       selectedColorId: 'blau-cel',
       message: '',
     });
+    setTopic('general');
+    setPhone('');
+    setOrderCode('');
     setSubmitted(false);
+    setErrorMsg(null);
   };
+
+  const topicFieldLabel =
+    currentLang === 'pt' ? 'Motivo do contacto' : currentLang === 'es' ? 'Motivo de contacto' : 'Motiu de contacte';
+  const phoneFieldLabel =
+    currentLang === 'pt' ? 'Telefone / WhatsApp (opcional)' : currentLang === 'es' ? 'Teléfono (opcional)' : 'Telèfon (opcional)';
+  const orderCodeLabel =
+    currentLang === 'pt' ? 'Código do pedido (opcional)' : currentLang === 'es' ? 'Código de pedido (opcional)' : 'Codi de comanda (opcional)';
 
   return (
     <section className="py-12 lg:py-20 bg-[#F7F9FC] min-h-[75vh]">
@@ -85,7 +143,7 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
-          {/* Left Column: Vila-Seca, Tarragona & info@petozzy.intern */}
+          {/* Left Column: Vila-Seca, Tarragona & Direct Contact Info */}
           <div className="lg:col-span-5 space-y-5">
             <div className="bg-[#C3D1E2] p-6 rounded-3xl border border-[#AEBFD4] shadow-xs flex items-center gap-4">
               <div className="bg-[#EBF2FF] p-1 rounded-2xl shadow-xs border border-[#AEBFD4] overflow-hidden shrink-0">
@@ -143,9 +201,31 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                 </p>
               </div>
             </div>
+
+            <div className="bg-[#EDF2F8] p-5 rounded-3xl border border-[#C3D1E2] flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-2xl bg-white text-[#243B53] flex items-center justify-center shrink-0 border border-[#C3D1E2]">
+                <MessageSquare className="w-4 h-4" />
+              </div>
+              <div className="text-xs text-slate-700 leading-relaxed">
+                <p className="font-bold text-[#1E324B] mb-0.5">
+                  {currentLang === 'pt'
+                    ? 'Contacto direto unificado'
+                    : currentLang === 'es'
+                      ? 'Contacto directo unificado'
+                      : 'Contacte directe unificat'}
+                </p>
+                <p className="font-medium">
+                  {currentLang === 'pt'
+                    ? 'Todas as consultas, dúvidas de fotos ou ajuda com pedidos são recebidas diretamente aqui.'
+                    : currentLang === 'es'
+                      ? 'Todas tus consultas, dudas sobre fotos o ayuda con pedidos llegan directamente desde este formulario.'
+                      : 'Totes les consultes, dubtes sobre fotos o ajuda amb comandes arriben directament des d’aquest formulari.'}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Right Column: Contact Form */}
+          {/* Right Column: Unified Formspree Contact Form */}
           <div className="lg:col-span-7 bg-white p-8 rounded-3xl border border-[#C3D1E2] shadow-sm">
             {submitted ? (
               <div className="py-10 text-center space-y-4">
@@ -164,12 +244,39 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                     onClick={handleReset}
                     className="px-6 py-2.5 text-xs font-bold text-[#1E324B] bg-[#EDF2F8] border border-[#C3D1E2] rounded-full hover:bg-[#C3D1E2]/60 transition-colors cursor-pointer"
                   >
-                    Enviar un altre missatge
+                    {currentLang === 'pt'
+                      ? 'Enviar outra mensagem'
+                      : currentLang === 'es'
+                        ? 'Enviar otro mensaje'
+                        : 'Enviar un altre missatge'}
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form
+                action="https://formspree.io/f/mqpqwwap"
+                method="POST"
+                onSubmit={handleSubmit}
+                className="space-y-4"
+              >
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    {topicFieldLabel}
+                  </label>
+                  <select
+                    name="topic"
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value as ContactTopic)}
+                    className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[#C3D1E2] focus:outline-none focus:ring-2 focus:ring-[#243B53] bg-[#F7F9FC] font-medium cursor-pointer"
+                  >
+                    {topicLabels.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -177,6 +284,7 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                     </label>
                     <input
                       type="text"
+                      name="name"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -190,6 +298,7 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                     </label>
                     <input
                       type="email"
+                      name="email"
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -202,10 +311,40 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {phoneFieldLabel}
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="612 345 678"
+                      className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[#C3D1E2] focus:outline-none focus:ring-2 focus:ring-[#243B53] bg-[#F7F9FC] font-medium"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {orderCodeLabel}
+                    </label>
+                    <input
+                      type="text"
+                      name="orderCode"
+                      value={orderCode}
+                      onChange={(e) => setOrderCode(e.target.value)}
+                      placeholder="Ex: PTZ-1042"
+                      className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[#C3D1E2] focus:outline-none focus:ring-2 focus:ring-[#243B53] bg-[#F7F9FC] font-medium"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       {t.contact.formPetName}
                     </label>
                     <input
                       type="text"
+                      name="petName"
                       value={formData.petName}
                       onChange={(e) => setFormData({ ...formData, petName: e.target.value })}
                       placeholder="Ex: Toby, Luna, Max..."
@@ -217,6 +356,7 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                       {t.contact.formColor}
                     </label>
                     <select
+                      name="selectedColor"
                       value={formData.selectedColorId}
                       onChange={(e) => setFormData({ ...formData, selectedColorId: e.target.value })}
                       className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[#C3D1E2] focus:outline-none focus:ring-2 focus:ring-[#243B53] bg-[#F7F9FC] font-medium cursor-pointer"
@@ -235,6 +375,7 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                     {t.contact.formMessage}
                   </label>
                   <textarea
+                    name="message"
                     rows={4}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -242,6 +383,12 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
                     className="w-full px-4 py-2.5 text-sm rounded-2xl border border-[#C3D1E2] focus:outline-none focus:ring-2 focus:ring-[#243B53] bg-[#F7F9FC] font-medium"
                   />
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-2xl px-4 py-2.5">
+                    {errorMsg}
+                  </p>
+                )}
 
                 <button
                   type="submit"

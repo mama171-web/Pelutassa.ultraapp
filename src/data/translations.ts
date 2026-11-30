@@ -227,7 +227,7 @@ export const TRANSLATIONS = {
     testimonials: {
       kicker: 'Comunitat Petozzy',
       title: 'Llars felices que ja esmorzen amb el seu company',
-      subtitle: 'Més de 2.400 regals lliurats amb previsualització prèvia aprovada.',
+      subtitle: 'Momentos únics i records fets a mà amb amor.',
     },
     faqs: {
       kicker: 'Dubtes Freqüents',
@@ -430,7 +430,7 @@ export const TRANSLATIONS = {
     testimonials: {
       kicker: 'Comunidade Petozzy',
       title: 'Lares felizes que já tomam café com seus pets',
-      subtitle: 'Mais de 2.400 presentes entregues com prévia digital aprovada antes do envio.',
+      subtitle: 'Momentos inesquecíveis feitos à mão com carinho.',
     },
     faqs: {
       kicker: 'Dúvidas Frequentes',
@@ -633,7 +633,7 @@ export const TRANSLATIONS = {
     testimonials: {
       kicker: 'Comunidad Petozzy',
       title: 'Hogares felices que ya desayunan con su compañero',
-      subtitle: 'Más de 2.400 regalos entregados con previsualización digital aprobada.',
+      subtitle: 'Momentos únicos y recuerdos hechos a mano con amor.',
     },
     faqs: {
       kicker: 'Preguntas Frecuentes',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Eye, Upload, CheckCircle2, Star, ChevronDown, ArrowRight, ShieldCheck, Truck } from 'lucide-react';
+import { Eye, Upload, CheckCircle2, Star, ChevronDown, ArrowRight, ShieldCheck, Truck, Mail } from 'lucide-react';
 import { Language, PageId, CartItem } from '../types';
 import { TRANSLATIONS, PASTEL_COLORS, PET_MUG_PRODUCTS } from '../data/translations';
 import { FAQS_LIST, TESTIMONIALS_LIST } from '../data/content';
@@ -263,15 +263,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             })}
           </div>
 
-          {/* Direct conversion & trust shortcuts */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Direct conversion, contact & trust shortcuts */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <button
               type="button"
               onClick={() => onNavigate('seguiment')}
               className="p-5 bg-white hover:bg-[#F7F9FC] rounded-2xl border border-[#C3D1E2] flex items-center justify-between text-left transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#C3D1E2]/50 text-[#1E324B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#C3D1E2]/50 text-[#1E324B] flex items-center justify-center shrink-0">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
@@ -279,7 +279,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="text-xs text-slate-500">PTZ-1042 · Consulta en temps real</p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#3B5B82]" />
+              <ArrowRight className="w-4 h-4 text-[#3B5B82] shrink-0" />
             </button>
 
             <button
@@ -288,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="p-5 bg-white hover:bg-[#F7F9FC] rounded-2xl border border-[#C3D1E2] flex items-center justify-between text-left transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#C3D1E2]/50 text-[#1E324B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#C3D1E2]/50 text-[#1E324B] flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -296,7 +296,24 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <p className="text-xs text-slate-500">{t.blog.kicker}</p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#3B5B82]" />
+              <ArrowRight className="w-4 h-4 text-[#3B5B82] shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('contacte')}
+              className="p-5 bg-white hover:bg-[#F7F9FC] rounded-2xl border border-[#C3D1E2] flex items-center justify-between text-left transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#C3D1E2]/50 text-[#1E324B] flex items-center justify-center shrink-0">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-[#1E324B]">{t.nav.contact}</p>
+                  <p className="text-xs text-slate-500">{t.contact.title}</p>
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[#3B5B82] shrink-0" />
             </button>
           </div>
         </div>

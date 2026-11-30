@@ -25,6 +25,9 @@ export const Footer: React.FC<FooterProps> = ({
         ? { prefix: 'Hecho con', suffix: 'para amantes de perros y gatos' }
         : { prefix: 'Fet amb', suffix: 'per a amants dels gossos i gats' };
 
+  const now = new Date();
+  const formattedDate = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+
   return (
     <footer className="bg-[#17284E] text-slate-300 border-t border-[#03045E]">
       {/* Compulsory Academic Banner (Highlighted) */}
@@ -136,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom copyright & heartwarming message */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#C3D1E2]/80 gap-3">
-          <p>{t.footer.rights} · Versió 1.13 (30/11/2026)</p>
+          <p>{t.footer.rights} · Versió 1.17 ({formattedDate})</p>
           <p className="flex items-center gap-1.5">
             <span>{madeWithText.prefix}</span>
             <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-300" />

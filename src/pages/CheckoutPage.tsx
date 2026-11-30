@@ -89,8 +89,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       total,
     };
 
-    try {
-      await fetch('https://sheetdb.io/api/v1/03rtpfmua6lum', {
+    await Promise.allSettled([
+      fetch('https://sheetdb.io/api/v1/03rtpfmua6lum', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -110,10 +110,32 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
             total: total.toFixed(2),
           },
         }),
-      });
-    } catch (err) {
-      console.error('Error syncing order to SheetDB:', err);
-    }
+      }).catch((err) => {
+        console.error('Error syncing order to SheetDB:', err);
+      }),
+      fetch('https://formspree.io/f/mqpqwwap', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `Nova comanda Petozzy ${code}`,
+          formType: 'checkout_order',
+          trackingCode: code,
+          name: customerName.trim(),
+          email: customerEmail.trim(),
+          phone: customerPhone.trim(),
+          region: region === 'br' ? 'Brasil' : 'Catalunya / ES',
+          address: address.trim(),
+          paymentMethod: paymentLabels[paymentMethod],
+          items: items.map((item) => `${item.quantity}x ${item.title} (${item.petName})`).join(', '),
+          total: `${total.toFixed(2)} €`,
+        }),
+      }).catch((err) => {
+        console.error('Error submitting order to Formspree:', err);
+      }),
+    ]);
 
     onOrderCreated(newOrder);
     onClearCart();
@@ -219,7 +241,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           </p>
         </div>
 
-        <form onSubmit={handleConfirmPay} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <form
+          action="https://formspree.io/f/mqpqwwap"
+          method="POST"
+          onSubmit={handleConfirmPay}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        >
           
           {/* Left Column: Shipping & Payment Options (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
@@ -235,6 +262,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   <label className="block text-xs font-bold text-slate-700 mb-1">Nom complet *</label>
                   <input
                     type="text"
+                    name="name"
                     required
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
@@ -246,6 +274,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   <label className="block text-xs font-bold text-slate-700 mb-1">Correu per a la previsualització *</label>
                   <input
                     type="email"
+                    name="email"
                     required
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
@@ -260,6 +289,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   <label className="block text-xs font-bold text-slate-700 mb-1">Telèfon *</label>
                   <input
                     type="tel"
+                    name="phone"
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
@@ -306,6 +336,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                 <label className="block text-xs font-bold text-slate-700 mb-1">Adreça completa i Codi Postal *</label>
                 <input
                   type="text"
+                  name="address"
                   required
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
