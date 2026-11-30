@@ -6,13 +6,11 @@
 import React, { useState } from 'react';
 import { Language, CartItem, PageId, TrackedOrder } from './types';
 import { PASTEL_COLORS } from './data/translations';
-import { INITIAL_TRACKED_ORDERS } from './data/content';
 import { Navbar } from './components/Navbar';
 import { BrandWelcomeBanner } from './components/BrandWelcomeBanner';
 import { HomePage } from './pages/HomePage';
 import { Catalog } from './components/Catalog';
 import { Customizer } from './components/Customizer';
-import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import SheetTrackingPage from './app/tracking/page';
 import { LegalBlogPage } from './pages/LegalBlogPage';
 import { AboutUs } from './components/AboutUs';
@@ -29,9 +27,8 @@ export default function App() {
   const [legalTab, setLegalTab] = useState<LegalTabId>('avis');
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
 
-  // Order tracking state (preloaded with demo orders + newly created checkout orders)
-  const [trackedOrders, setTrackedOrders] = useState<TrackedOrder[]>(INITIAL_TRACKED_ORDERS);
-  const [activeTrackingCode, setActiveTrackingCode] = useState<string>('PTZ-1042');
+  // Active tracking code for external SheetDB tracking page
+  const [activeTrackingCode, setActiveTrackingCode] = useState<string>('');
 
   // Customizer initial state if selected from catalog
   const [customizerSelection, setCustomizerSelection] = useState<{
@@ -118,23 +115,7 @@ export default function App() {
   };
 
   const handleOrderCreated = (newOrder: TrackedOrder) => {
-    setTrackedOrders((prev) => [newOrder, ...prev]);
     setActiveTrackingCode(newOrder.code);
-  };
-
-  const handleApprovePreview = (code: string) => {
-    setTrackedOrders((prev) =>
-      prev.map((order) => {
-        if (order.code === code) {
-          return {
-            ...order,
-            previewApproved: true,
-            stage: order.stage === 'preview_pending' || order.stage === 'received' ? 'production' : order.stage,
-          };
-        }
-        return order;
-      })
-    );
   };
 
   return (
@@ -179,16 +160,8 @@ export default function App() {
         )}
 
         {activePage === 'seguiment' && (
-          <OrderTrackingPage
-            currentLang={currentLang}
-            orders={trackedOrders}
-            initialOrderCode={activeTrackingCode}
-            onApprovePreview={handleApprovePreview}
-            onNavigate={handleNavigate}
-          />
+          <SheetTrackingPage initialOrderCode={activeTrackingCode} />
         )}
-
-        {activePage === 'sheet-tracking' && <SheetTrackingPage />}
 
         {activePage === 'blog' && <LegalBlogPage currentLang={currentLang} />}
 

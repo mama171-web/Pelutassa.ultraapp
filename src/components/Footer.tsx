@@ -136,7 +136,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom copyright & heartwarming message */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#C3D1E2]/80 gap-3">
-          <p>{t.footer.rights} · Versió 1.5 (24/11/2026)</p>
+          <p>{t.footer.rights} · Versió 1.6 (30/11/2026)</p>
           <p className="flex items-center gap-1.5">
             <span>{madeWithText.prefix}</span>
             <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-300" />

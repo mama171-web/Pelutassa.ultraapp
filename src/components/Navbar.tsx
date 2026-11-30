@@ -120,16 +120,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       label: t.nav.tracking,
       desc:
         currentLang === 'pt'
-          ? 'Acompanhamento ao vivo e aprovação digital'
+          ? 'Rastreamento ao vivo conectado à API SheetDB'
           : currentLang === 'es'
-            ? 'Seguimiento en tiempo real y aprobación'
-            : 'Seguiment en temps real i aprovació digital',
-      icon: Truck,
-    },
-    {
-      id: 'sheet-tracking',
-      label: 'SheetDB Seguiment (API Externa)',
-      desc: 'Seguiment connectat directament a Google Sheets via SheetDB',
+            ? 'Seguimiento en tiempo real conectado a API SheetDB'
+            : 'Seguiment en temps real connectat a l’API externa SheetDB',
       icon: Truck,
     },
     {

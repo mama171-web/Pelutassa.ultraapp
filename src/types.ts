@@ -5,7 +5,6 @@ export type PageId =
   | 'cataleg'
   | 'personalitzador'
   | 'seguiment'
-  | 'sheet-tracking'
   | 'blog'
   | 'qui-som'
   | 'contacte'

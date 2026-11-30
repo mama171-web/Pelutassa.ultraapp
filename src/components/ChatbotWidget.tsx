@@ -110,10 +110,10 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ currentLang, onNav
             : 'Com seguir el meu enviament?';
       botReply =
         currentLang === 'pt'
-          ? 'Você pode usar a nossa aba de Rastreamento (ou a ferramenta SheetDB com API externa) inserindo o seu código PTZ para ver a linha do tempo em tempo real!'
+          ? 'Você pode usar a nossa aba de Rastreamento conectada à API SheetDB inserindo o seu código para ver a linha do tempo em tempo real!'
           : currentLang === 'es'
-            ? 'Puedes usar nuestra pestaña de Seguimiento o el buscador SheetDB integrado introduciendo tu código PTZ para ver el estado y la barra de progreso al instante.'
-            : 'Pots utilitzar la nostra pestanya de Seguiment o el cercador SheetDB introduint el teu codi PTZ per veure l’estat i la barra de progrés a l’instant.';
+            ? 'Puedes usar nuestra pestaña de Seguimiento conectada a la API externa SheetDB introduciendo tu código para ver el estado y la barra de progreso al instante.'
+            : 'Pots utilitzar la nostra pestanya de Seguiment connectada a l’API externa SheetDB introduint el teu codi per veure l’estat i la barra de progrés a l’instant.';
       followUpAction = () => {
         onNavigate('seguiment');
         setIsOpen(false);
