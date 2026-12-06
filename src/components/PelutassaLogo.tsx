@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Coffee } from 'lucide-react';
 
-interface PetozzyLogoProps {
+interface PelutassaLogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'header' | 'lg' | 'xl';
   showText?: boolean;
@@ -9,7 +9,7 @@ interface PetozzyLogoProps {
   seamless?: boolean;
 }
 
-export const PetozzyLogo: React.FC<PetozzyLogoProps> = ({
+export const PelutassaLogo: React.FC<PelutassaLogoProps> = ({
   className = '',
   size = 'md',
   showText = false,
@@ -40,7 +40,7 @@ export const PetozzyLogo: React.FC<PetozzyLogoProps> = ({
         >
           <img
             src="/images/marca/logo-taza.png"
-            alt="Logotip oficial de Petozzy"
+            alt="Logotip oficial de Pelutassa"
             className="w-full h-full object-contain scale-[1.68] origin-[50%_43.8%]"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
@@ -56,7 +56,7 @@ export const PetozzyLogo: React.FC<PetozzyLogoProps> = ({
 
       {showText && (
         <span className="mt-2 font-extrabold tracking-[0.2em] text-[#1E324B] uppercase text-xs">
-          PETOZZY
+          PELUTASSA
         </span>
       )}
     </div>

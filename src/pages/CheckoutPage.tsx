@@ -77,7 +77,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
       code,
       customerName: customerName.trim(),
       petName: firstItem?.petName || 'Mascota',
-      mugTitle: firstItem?.title || 'Tassa Personalitzada Petozzy',
+      mugTitle: firstItem?.title || 'Tassa Personalitzada Pelutassa',
       interiorColor: firstItem?.interiorColor || PASTEL_COLORS[0],
       photoUrl: firstItem?.photoUrl || '/images/tazas/taza-buddy.jpg',
       stage: 'preview_pending',
@@ -120,7 +120,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          _subject: `Nova comanda Petozzy ${code}`,
+          _subject: `Nova comanda Pelutassa ${code}`,
           formType: 'checkout_order',
           trackingCode: code,
           name: customerName.trim(),
@@ -546,7 +546,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
                   {paymentMethod === 'transferencia' && (
                     <div className="mt-3 pt-3 border-t border-[#C3D1E2]/70 text-[11px] text-slate-600 space-y-1">
                       <p>IBAN: <strong className="font-mono text-[#1E324B]">ES91 2100 0418 4502 0005 1234</strong></p>
-                      <p>Envia el justificant a <strong>info@petozzy.intern</strong></p>
+                      <p>Envia el justificant a <strong>info@pelutassa.intern</strong></p>
                     </div>
                   )}
                 </label>
@@ -614,7 +614,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({
               <button
                 type="submit"
                 disabled={isProcessing}
-                className="w-full py-3.5 px-6 bg-[#8E759E] hover:bg-[#7A5F8A] disabled:bg-slate-400 text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-6 bg-[#623E75] hover:bg-[#4A2557] disabled:bg-slate-400 text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <Lock className="w-3.5 h-3.5 text-[#C3D1E2]" />
                 <span>{isProcessing ? t.checkout.processing : `${t.checkout.payBtn} (${total.toFixed(2)} €)`}</span>

@@ -2,7 +2,7 @@ import React from 'react';
 import { Heart, GraduationCap } from 'lucide-react';
 import { Language, PageId } from '../types';
 import { TRANSLATIONS } from '../data/translations';
-import { PetozzyLogo } from './PetozzyLogo';
+import { PelutassaLogo } from './PelutassaLogo';
 import { LegalTabId } from '../pages/LegalPage';
 
 interface FooterProps {
@@ -40,14 +40,14 @@ export const Footer: React.FC<FooterProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 pb-10 border-b border-[#2E4868]">
-          {/* Petozzy Logo and Brand presentation */}
+          {/* Pelutassa Logo and Brand presentation */}
           <div className="flex items-center gap-3.5 text-center sm:text-left">
             <div className="w-13 h-13 rounded-2xl bg-[#EBF2FF] flex items-center justify-center overflow-hidden border border-[#C3D1E2] shrink-0">
-              <PetozzyLogo size="sm" showText={false} />
+              <PelutassaLogo size="sm" showText={false} />
             </div>
             <div>
               <span className="text-xl font-black tracking-widest text-white uppercase">
-                PETOZZY
+                PELUTASSA
               </span>
               <p className="text-xs text-[#C3D1E2] font-medium max-w-xs">
                 {t.footer.tagline}
@@ -139,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Bottom copyright & heartwarming message */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#C3D1E2]/80 gap-3">
-          <p>{t.footer.rights} · Versió 1.17 ({formattedDate})</p>
+          <p>{t.footer.rights} · Versió 1.21 ({formattedDate})</p>
           <p className="flex items-center gap-1.5">
             <span>{madeWithText.prefix}</span>
             <Heart className="w-3.5 h-3.5 text-pink-300 fill-pink-300" />

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Heart, Eye, ShieldCheck, Sparkles } from 'lucide-react';
 import { Language, PageId } from '../types';
 import { TRANSLATIONS } from '../data/translations';
-import { PetozzyLogo } from './PetozzyLogo';
+import { PelutassaLogo } from './PelutassaLogo';
 
 interface HeroProps {
   currentLang: Language;
@@ -37,7 +37,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate('personalitzador')}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-bold text-white bg-[#8E759E] hover:bg-[#7A5F8A] rounded-full shadow-md shadow-[#8E759E]/20 transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-bold text-white bg-[#623E75] hover:bg-[#4A2557] rounded-full shadow-md shadow-[#623E75]/20 transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <Heart className="w-4 h-4 text-[#D3C7DE] fill-[#D3C7DE]" />
@@ -75,14 +75,14 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, onNavigate }) => {
               {!imgError ? (
                 <img
                   src="/images/galeria/hero-tazas-pastel.jpg"
-                  alt="Col·lecció de tasses personalitzades Petozzy en tons pastel suaus"
+                  alt="Col·lecció de tasses personalitzades Pelutassa en tons pastel suaus"
                   className="w-full h-72 sm:h-96 lg:h-[400px] object-cover rounded-2xl"
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
                 />
               ) : (
                 <div className="w-full h-80 bg-[#EBF2FF] rounded-2xl flex flex-col items-center justify-center p-8">
-                  <PetozzyLogo size="lg" showText={false} />
+                  <PelutassaLogo size="lg" showText={false} />
                 </div>
               )}
 
@@ -90,7 +90,7 @@ export const Hero: React.FC<HeroProps> = ({ currentLang, onNavigate }) => {
               <div className="mt-3 px-3 py-2 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 rounded-xl bg-[#EBF2FF] border border-[#C3D1E2]/70 flex items-center justify-center overflow-hidden shrink-0">
-                    <PetozzyLogo size="sm" showText={false} />
+                    <PelutassaLogo size="sm" showText={false} />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-[#1E324B]">Charlie, Luna & Ollie · Ceràmica Artesanal</p>

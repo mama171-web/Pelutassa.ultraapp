@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Language, CartItem, PageId } from '../types';
 import { TRANSLATIONS } from '../data/translations';
-import { PetozzyLogo } from './PetozzyLogo';
+import { PelutassaLogo } from './PelutassaLogo';
 
 interface NavbarProps {
   currentLang: Language;
@@ -209,17 +209,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#C3D1E2]/70 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between min-h-[76px] sm:min-h-[88px] py-2 gap-4 xl:gap-6">
-          {/* Zone 1: Prominent Official Petozzy Brand Mark */}
+          {/* Zone 1: Prominent Official Pelutassa Brand Mark */}
           <button
             type="button"
             onClick={() => handleNavClick('inici')}
             className="group flex items-center gap-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#243B53] rounded-2xl p-1 shrink-0 cursor-pointer"
           >
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#EBF2FF] flex items-center justify-center border border-[#C3D1E2] overflow-hidden shadow-xs group-hover:scale-105 transition-transform">
-              <PetozzyLogo size="header" showText={false} />
+              <PelutassaLogo size="header" showText={false} />
             </div>
             <span className="text-2xl sm:text-3xl font-extrabold tracking-[0.16em] text-[#1E324B] uppercase whitespace-nowrap shrink-0">
-              PETOZZY
+              PELUTASSA
             </span>
           </button>
 
@@ -270,7 +270,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="absolute right-0 mt-3 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-[#C3D1E2] p-3 z-50">
                   <div className="px-3 py-2 border-b border-[#C3D1E2]/50 mb-2">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#3B5B82]">
-                      {optionsLabel} · Petozzy
+                      {optionsLabel} · Pelutassa
                     </p>
                   </div>
                   <div className="grid grid-cols-1 gap-1 max-h-[70vh] overflow-y-auto">

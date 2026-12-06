@@ -84,7 +84,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('personalitzador')}
-                className="inline-flex items-center gap-2 px-7 py-3 bg-[#8E759E] hover:bg-[#7A5F8A] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-7 py-3 bg-[#623E75] hover:bg-[#4A2557] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm transition-all cursor-pointer"
               >
                 <span>{t.previewGuarantee.cta}</span>
                 <ArrowRight className="w-4 h-4" />

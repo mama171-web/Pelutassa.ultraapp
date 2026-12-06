@@ -92,17 +92,17 @@ export const LEGAL_BLOG_ARTICLES: LegalBlogArticle[] = [
     },
     content: {
       ca: [
-        'Quan agafes una tassa Petozzy cada matí, sostens molt més que un recipient: hi ha darrere un ofici ceràmic cuidat al mil·límetre. Tot comença amb cossos de porcellana ceràmica fina d’alta vitrificació, escollits per la seva resistència als xocs tèrmics i la seva suavitat al tacte.',
+        'Quan agafes una tassa Pelutassa cada matí, sostens molt més que un recipient: hi ha darrere un ofici ceràmic cuidat al mil·límetre. Tot comença amb cossos de porcellana ceràmica fina d’alta vitrificació, escollits per la seva resistència als xocs tèrmics i la seva suavitat al tacte.',
         'Els nostres interiors en blau suau, verd menta, rosa pastel, groc mantega i lila s’apliquen amb esmalts minerals segurs per al contacte alimentari diari. No utilitzem vernissos sintètics ni recobriments plàstics barats que s’esquarteren amb l’aigua calenta.',
         'Un cop aproves la vista prèvia digital del teu gos o gat, integrem la imatge mitjançant fusió tèrmica dins la mateixa capa d’esmalt vitrificat. Això garanteix un acabat llis, brillant i resistent al microones i al rentaplats durant anys.'
       ],
       pt: [
-        'Quando você segura uma caneca Petozzy todas as manhãs, tem nas mãos muito mais do que uma xícara: há um trabalho cerâmico cuidadoso em cada detalhe. Tudo começa com corpos de porcelana de alta vitrificação, escolhidos pela resistência térmica e toque macio.',
+        'Quando você segura uma caneca Pelutassa todas as manhãs, tem nas mãos muito mais do que uma xícara: há um trabalho cerâmico cuidadoso em cada detalhe. Tudo começa com corpos de porcelana de alta vitrificação, escolhidos pela resistência térmica e toque macio.',
         'Nossos interiores em azul suave, verde menta, rosa pastel, amarelo manteiga e lilás recebem esmaltes minerais atóxicos certificados para contato diário com bebidas quentes — sem vernizes plásticos frágeis.',
         'Depois que você aprova a prévia digital com a foto e o nome do seu cão ou gato, fundimos a arte na própria camada vitrificada do esmalte. Isso garante brilho permanente e resistência real ao micro-ondas e à lava-louças.'
       ],
       es: [
-        'Cuando sujetas una taza Petozzy cada mañana, sostienes mucho más que un recipiente: hay un oficio cerámico cuidado al detalle. Todo empieza con porcelana cerámica de alta vitrificación elegida por su resistencia térmica y suavidad al tacto.',
+        'Cuando sujetas una taza Pelutassa cada mañana, sostienes mucho más que un recipiente: hay un oficio cerámico cuidado al detalle. Todo empieza con porcelana cerámica de alta vitrificación elegida por su resistencia térmica y suavidad al tacto.',
         'Nuestros interiores en azul suave, verde menta, rosa pastel, amarillo mantequilla y lila se esmaltan con pigmentos minerales seguros certificados para uso alimentario diario, sin barnices sintéticos ni plásticos que se agrieten.',
         'Una vez apruebas la previsualización digital de tu mascota, fundimos la imagen en la propia capa vítrea del esmalte. Así garantizamos un acabado suave, duradero y apto para microondas y lavavajillas.'
       ],
@@ -147,17 +147,17 @@ export const LEGAL_BLOG_ARTICLES: LegalBlogArticle[] = [
     },
     content: {
       ca: [
-        'La indústria del regal promocional fabrica milions de tasses en sèrie sense ànima, sovint amb sous precaris i un enorme malbaratament d’energia i estocs no venuts. A Petozzy apostem pel camí contrari: produir només allò que algú estima.',
+        'La indústria del regal promocional fabrica milions de tasses en sèrie sense ànima, sovint amb sous precaris i un enorme malbaratament d’energia i estocs no venuts. A Pelutassa apostem pel camí contrari: produir només allò que algú estima.',
         'Cada comanda passa per mans reals que revisen el retall de la foto, equilibren la llum i preparen una maqueta digital perquè estiguis 100% convençut abans de gastar un sol watt d’energia al forn.',
         'Aquesta filosofia lenta i transparent redueix residus, respecta la feina artesanal i converteix cada tassa en un record irremplaçable que acompanya les famílies durant molts anys.'
       ],
       pt: [
-        'A indústria de brindes em massa produz milhões de peças padronizadas com grande desperdício energético e condições de trabalho muitas vezes precárias. Na Petozzy escolhemos o caminho oposto: criar apenas o que carrega afeto real.',
+        'A indústria de brindes em massa produz milhões de peças padronizadas com grande desperdício energético e condições de trabalho muitas vezes precárias. Na Pelutassa escolhemos o caminho oposto: criar apenas o que carrega afeto real.',
         'Cada pedido passa por olhar humano atento para equilibrar a iluminação da foto e enviar a prévia digital antes mesmo de ligar o forno cerâmico.',
         'Essa abordagem consciente reduz resíduos, valoriza o comércio justo e transforma cada caneca em uma lembrança duradoura feita com respeito.'
       ],
       es: [
-        'La gran industria de objetos promocionales produce millones de piezas en serie con enorme gasto energético, excedentes sin vender y cadenas laborales precarias. En Petozzy apostamos por fabricar solo piezas con verdadero valor afectivo.',
+        'La gran industria de objetos promocionales produce millones de piezas en serie con enorme gasto energético, excedentes sin vender y cadenas laborales precarias. En Pelutassa apostamos por fabricar solo piezas con verdadero valor afectivo.',
         'Cada encargo pasa por manos artesanas que ajustan el encuadre de tu perro o gato y te muestran la maqueta digital antes de consumir un solo vatio de horno.',
         'Esta forma de trabajar bajo demanda reduce residuos, protege el trabajo digno y da sentido a cada desayuno.'
       ],
@@ -259,17 +259,17 @@ export const LEGAL_BLOG_ARTICLES: LegalBlogArticle[] = [
       ca: [
         'Els nostres gossos i gats ens parlen constantment amb la postura de les orelles, el moviment de la cua i la mirada. Aprendre a interpretar aquests petits gestos evita situacions d’estrès innecessari.',
         'Avui la ciència etològica confirma que els mètodes d’educació respectuosa basats en el reforç positiu, la paciència i l’empatia són molt més eficaços i saludables que qualsevol càstig.',
-        'A Petozzy estimem aquestes petites històries quotidianes de connexió, perquè sabem que darrere de cada nom imprès en una tassa hi ha anys de companyonia lleial.'
+        'A Pelutassa estimem aquestes petites històries quotidianes de connexió, perquè sabem que darrere de cada nom imprès en una tassa hi ha anys de companyonia lleial.'
       ],
       pt: [
         'Nossos cães e gatos se comunicam o tempo todo pelo movimento das orelhas, da cauda e pelo olhar. Aprender a ler esses gestos evita estresse e melhora o diálogo diário.',
         'Estudos de comportamento animal confirmam que o ensino baseado em paciência, carinho e reforço positivo gera vínculos muito mais saudáveis do que qualquer punição.',
-        'Na Petozzy celebramos esses laços cotidianos, sabendo que por trás de cada nome estampado em uma caneca existe uma história única de amizade.'
+        'Na Pelutassa celebramos esses laços cotidianos, sabendo que por trás de cada nome estampado em uma caneca existe uma história única de amizade.'
       ],
       es: [
         'Nuestros perros y gatos se comunican constantemente mediante las orejas, la mirada y la postura corporal. Aprender a interpretar esas señales evita situaciones de estrés innecesario.',
         'La etología actual demuestra que la educación amable basada en refuerzo positivo, paciencia y empatía resulta mucho más saludable y eficaz que el castigo.',
-        'En Petozzy celebramos esos vínculos cotidianos, sabiendo que detrás de cada nombre impreso en una taza hay una historia real de afecto compartido.'
+        'En Pelutassa celebramos esos vínculos cotidianos, sabiendo que detrás de cada nombre impreso en una taza hay una historia real de afecto compartido.'
       ],
     },
   },

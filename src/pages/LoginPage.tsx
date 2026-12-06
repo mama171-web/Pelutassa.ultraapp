@@ -12,8 +12,8 @@ interface LoginPageProps {
 const LOGIN_COPY = {
   ca: {
     kicker: 'Accés Client i Comunitat',
-    titleLogin: 'Inicia sessió al teu compte Petozzy',
-    titleRegister: 'Crea el teu compte Petozzy',
+    titleLogin: 'Inicia sessió al teu compte Pelutassa',
+    titleRegister: 'Crea el teu compte Pelutassa',
     subtitleLogin: 'Accedir et permet consultar les teves previsualitzacions digitals, comandes i tasses guardades.',
     subtitleRegister: 'Registra’t per rebre avantatges exclusius, seguiment ràpid i maquetes digitals prioritàries.',
     emailLabel: 'Correu electrònic',
@@ -31,8 +31,8 @@ const LOGIN_COPY = {
   },
   pt: {
     kicker: 'Acesso do Cliente e Comunidade',
-    titleLogin: 'Entre na sua conta Petozzy',
-    titleRegister: 'Crie sua conta Petozzy',
+    titleLogin: 'Entre na sua conta Pelutassa',
+    titleRegister: 'Crie sua conta Pelutassa',
     subtitleLogin: 'Acesse para consultar suas prévias digitais, pedidos e canecas salvas.',
     subtitleRegister: 'Cadastre-se para vantagens exclusivas, rastreamento rápido e prévias prioritárias.',
     emailLabel: 'E-mail',
@@ -50,8 +50,8 @@ const LOGIN_COPY = {
   },
   es: {
     kicker: 'Acceso de Clientes y Comunidad',
-    titleLogin: 'Inicia sesión en tu cuenta Petozzy',
-    titleRegister: 'Crea tu cuenta Petozzy',
+    titleLogin: 'Inicia sesión en tu cuenta Pelutassa',
+    titleRegister: 'Crea tu cuenta Pelutassa',
     subtitleLogin: 'Acceder te permite consultar tus previsualizaciones digitales, pedidos y tazas guardadas.',
     subtitleRegister: 'Regístrate para recibir ventajas exclusivas, seguimiento rápido y maquetas digitales prioritarias.',
     emailLabel: 'Correo electrónico',
@@ -74,7 +74,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ currentLang, onNavigate, o
   const t = TRANSLATIONS[currentLang];
 
   const [isRegister, setIsRegister] = useState(false);
-  const [email, setEmail] = useState('laia@petozzy.intern');
+  const [email, setEmail] = useState('laia@pelutassa.intern');
   const [password, setPassword] = useState('********');
   const [name, setName] = useState('Laia Puigdomènech');
   const [isLoggedIn, setIsLoggedIn] = useState(true);

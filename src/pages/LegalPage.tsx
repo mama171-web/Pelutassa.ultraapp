@@ -26,7 +26,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
       kicker: 'Marc Legal i Protecció del Consumidor',
       mainTitle: 'Informació Legal, Privacitat i Resolució d’Incidències',
       subtitle:
-        'A Petozzy creiem en la màxima transparència. Aquí expliquem detalladament cadascun dels aspectes legals, com protegim les teves dades i com resolem qualsevol situació.',
+        'A Pelutassa creiem en la màxima transparència. Aquí expliquem detalladament cadascun dels aspectes legals, com protegim les teves dades i com resolem qualsevol situació.',
       backHome: 'Tornar a l’Inici',
       tabAvis: 'Avís Legal',
       tabPrivacitat: 'Com Resolem la Privacitat (RGPD)',
@@ -37,7 +37,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
       kicker: 'Marco Legal e Proteção ao Consumidor',
       mainTitle: 'Informações Legais, Privacidade e Resolução de Problemas',
       subtitle:
-        'Na Petozzy valorizamos a transparência total. Aqui detalhamos todos os aspectos jurídicos, proteção dos seus dados e como cuidamos de cada etapa.',
+        'Na Pelutassa valorizamos a transparência total. Aqui detalhamos todos os aspectos jurídicos, proteção dos seus dados e como cuidamos de cada etapa.',
       backHome: 'Voltar ao Início',
       tabAvis: 'Aviso Legal',
       tabPrivacitat: 'Como Cuidamos da Privacidade (LGPD/RGPD)',
@@ -48,7 +48,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
       kicker: 'Marco Legal y Protección del Consumidor',
       mainTitle: 'Información Legal, Privacidad y Resolución de Incidencias',
       subtitle:
-        'En Petozzy apostamos por la máxima claridad y confianza. Aquí explicamos con detalle cada apartado legal, cómo protegemos tus datos y cómo resolvemos cualquier situación.',
+        'En Pelutassa apostamos por la máxima claridad y confianza. Aquí explicamos con detalle cada apartado legal, cómo protegemos tus datos y cómo resolvemos cualquier situación.',
       backHome: 'Volver al Inicio',
       tabAvis: 'Aviso Legal',
       tabPrivacitat: 'Cómo Resolvemos la Privacidad (RGPD)',
@@ -161,7 +161,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                 <span>Finalitat estrictament acadèmica i formativa</span>
               </div>
               <p>
-                Aquest lloc web (Petozzy) és una plataforma de demostració creada en el marc acadèmic d'estudis de disseny d'interfícies i comerç electrònic. Tots els serveis, pagaments i transaccions es troben en entorn de simulació didàctica.
+                Aquest lloc web (Pelutassa) és una plataforma de demostració creada en el marc acadèmic d'estudis de disseny d'interfícies i comerç electrònic. Tots els serveis, pagaments i transaccions es troben en entorn de simulació didàctica.
               </p>
             </div>
 
@@ -171,12 +171,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                 En compliment de l'article 10 de la Llei 34/2002, es fan públiques les dades identificatives del titular del projecte:
               </p>
               <ul className="list-disc list-inside space-y-1 bg-[#F7F9FC] p-4 rounded-2xl border border-[#C3D1E2]/50 text-xs font-medium text-slate-700">
-                <li><strong>Denominació:</strong> Petozzy Ceràmica (Projecte Acadèmic)</li>
+                <li><strong>Denominació:</strong> Pelutassa Ceràmica (Projecte Acadèmic)</li>
                 <li><strong>Ubicació:</strong> Vila-Seca, Tarragona (Catalunya)</li>
                 <li>
                   <strong>Correu electrònic oficial de contacte:</strong>{' '}
-                  <a href="mailto:info@petozzy.intern" className="text-[#3B5B82] font-bold hover:underline">
-                    info@petozzy.intern
+                  <a href="mailto:info@pelutassa.intern" className="text-[#3B5B82] font-bold hover:underline">
+                    info@pelutassa.intern
                   </a>
                 </li>
                 <li><strong>Activitat:</strong> Disseny i personalització artesanal de tasses de cafè i te per a mascotes.</li>
@@ -186,7 +186,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             <div className="space-y-3">
               <h3 className="text-base font-bold text-[#1E324B]">2. Propietat Intel·lectual del Logotip</h3>
               <p>
-                El disseny del logotip de Petozzy (tassa il·lustrada a mà amb línies negres de tinta, petjades ascendents de gos i gat, platet i tipografia pròpia) ha estat creat expressament com a emblema central de la marca i n'és el símbol distintiu protegit.
+                El disseny del logotip de Pelutassa (tassa il·lustrada a mà amb línies negres de tinta, petjades ascendents de gos i gat, platet i tipografia pròpia) ha estat creat expressament com a emblema central de la marca i n'és el símbol distintiu protegit.
               </p>
             </div>
 
@@ -242,9 +242,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             <div className="space-y-3">
               <h3 className="text-base font-bold text-[#1E324B]">1. Responsable del Tractament</h3>
               <p>
-                El responsable del tractament de les dades és l'equip Petozzy amb domicili a <strong>Vila-Seca, Tarragona</strong> i correu electrònic de contacte directe:{' '}
-                <a href="mailto:info@petozzy.intern" className="text-[#3B5B82] font-bold hover:underline">
-                  info@petozzy.intern
+                El responsable del tractament de les dades és l'equip Pelutassa amb domicili a <strong>Vila-Seca, Tarragona</strong> i correu electrònic de contacte directe:{' '}
+                <a href="mailto:info@pelutassa.intern" className="text-[#3B5B82] font-bold hover:underline">
+                  info@pelutassa.intern
                 </a>.
               </p>
             </div>
@@ -260,7 +260,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               <h3 className="text-base font-bold text-[#1E324B]">3. Com Resolem els Teus Drets (ARCO / RGPD / LGPD)</h3>
               <p>
                 Qualsevol usuari pot sol·licitar l'accés, rectificació o eliminació immediata de les seves dades simplement enviant un correu a{' '}
-                <strong className="text-[#1E324B]">info@petozzy.intern</strong> amb l'assumpte "Drets de Privacitat". Responem i donem de baixa qualsevol registre en un termini màxim de 24 hores laborables sense cap cost ni trava burocràtica.
+                <strong className="text-[#1E324B]">info@pelutassa.intern</strong> amb l'assumpte "Drets de Privacitat". Responem i donem de baixa qualsevol registre en un termini màxim de 24 hores laborables sense cap cost ni trava burocràtica.
               </p>
             </div>
           </div>
@@ -284,9 +284,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             </div>
 
             <div className="p-4 bg-[#EDF2F8] rounded-2xl border border-[#C3D1E2] text-xs text-[#1E324B]">
-              <p className="font-bold mb-1">Com ho resolem a Petozzy?</p>
+              <p className="font-bold mb-1">Com ho resolem a Pelutassa?</p>
               <p className="text-slate-700">
-                A diferència de les grans cadenes comercials que instal·len desenes de píxels de seguiment publicitari, a Petozzy{' '}
+                A diferència de les grans cadenes comercials que instal·len desenes de píxels de seguiment publicitari, a Pelutassa{' '}
                 <strong>resolem les cookies no utilitzant cap galeta de seguiment ni publicitat de tercers</strong>. Només fem servir emmagatzematge d'estat tècnic essencial per recordar quina tassa has dissenyat i quin idioma prefereixes.
               </p>
             </div>
@@ -306,13 +306,13 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-600">
                     <tr>
-                      <td className="p-3 font-mono font-bold text-[#3B5B82]">petozzy_lang</td>
+                      <td className="p-3 font-mono font-bold text-[#3B5B82]">pelutassa_lang</td>
                       <td className="p-3">Tècnica essencial</td>
                       <td className="p-3">Recordar l'idioma seleccionat (Català, Português do Brasil o Español)</td>
                       <td className="p-3">Sessió / 30 dies</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono font-bold text-[#3B5B82]">petozzy_cart</td>
+                      <td className="p-3 font-mono font-bold text-[#3B5B82]">pelutassa_cart</td>
                       <td className="p-3">Tècnica essencial</td>
                       <td className="p-3">Mantenir els articles del teu carret mentre navegues per la botiga</td>
                       <td className="p-3">Sessió</td>
@@ -363,7 +363,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                   La ceràmica viatja en caixes especialment amortides. Si per qualsevol incidència durant el transport la tassa arriba amb danys o esquerdada, <strong>com ho resolem?</strong>
                 </p>
                 <div className="p-3 bg-white rounded-xl border border-[#C3D1E2] text-xs font-medium text-[#1E324B]">
-                  N'hi ha prou amb enviar una foto del paquet a <strong className="text-[#3B5B82]">info@petozzy.intern</strong>. Sense fer-te retornar la peça trencada, en fabriquem una de nova i te l'enviem de franc en 24-48 hores.
+                  N'hi ha prou amb enviar una foto del paquet a <strong className="text-[#3B5B82]">info@pelutassa.intern</strong>. Sense fer-te retornar la peça trencada, en fabriquem una de nova i te l'enviem de franc en 24-48 hores.
                 </div>
               </div>
 
@@ -387,8 +387,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({
                   <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noreferrer" className="text-[#3B5B82] font-bold hover:underline">
                     https://ec.europa.eu/consumers/odr
                   </a>. Davant de qualsevol consulta operativa, el nostre canal directe és sempre{' '}
-                  <a href="mailto:info@petozzy.intern" className="text-[#3B5B82] font-bold hover:underline">
-                    info@petozzy.intern
+                  <a href="mailto:info@pelutassa.intern" className="text-[#3B5B82] font-bold hover:underline">
+                    info@pelutassa.intern
                   </a>{' '}
                   o des de la nostra seu a Vila-Seca, Tarragona.
                 </p>

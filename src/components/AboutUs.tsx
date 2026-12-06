@@ -2,7 +2,7 @@ import React from 'react';
 import { Coffee, ShieldCheck, Leaf, HeartHandshake, Recycle } from 'lucide-react';
 import { Language } from '../types';
 import { TRANSLATIONS } from '../data/translations';
-import { PetozzyLogo } from './PetozzyLogo';
+import { PelutassaLogo } from './PelutassaLogo';
 
 interface AboutUsProps {
   currentLang: Language;
@@ -46,7 +46,7 @@ export const AboutUs: React.FC<AboutUsProps> = ({ currentLang }) => {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative">
                 <div className="w-72 sm:w-80 bg-[#EBF2FF] rounded-3xl p-6 border border-[#C3D1E2] shadow-md flex flex-col items-center justify-center text-center">
-                  <PetozzyLogo size="xl" showText={false} />
+                  <PelutassaLogo size="xl" showText={false} />
                   <p className="mt-3 text-xs font-bold text-[#1E324B] max-w-[220px]">
                     {logoCaption}
                   </p>

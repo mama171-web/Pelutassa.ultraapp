@@ -16,6 +16,7 @@ interface MugVisualPreviewProps {
   photoZoom?: number;
   focusX?: number; // 0..100 horizontal focal center
   focusY?: number; // 0..100 vertical focal center
+  mugFont?: string;
 }
 
 interface SceneCalibration {
@@ -165,6 +166,7 @@ export const MugVisualPreview: React.FC<MugVisualPreviewProps> = ({
   photoZoom = 1,
   focusX = 50,
   focusY = 46,
+  mugFont = 'quicksand',
 }) => {
   const [internalScene, setInternalScene] = useState<LivingRoomSceneId>('oak');
   const activeSceneId = externalScene ?? internalScene;
@@ -330,7 +332,14 @@ export const MugVisualPreview: React.FC<MugVisualPreviewProps> = ({
         const displayName = (petName || 'Buddy').trim().slice(0, 18);
         const nameY = Math.min(artH - 42, frameY + frameH + 58);
         actx.save();
-        actx.font = '800 58px "Quicksand", "Nunito", sans-serif';
+        const fontFamilies: Record<string, string> = {
+          quicksand: '"Quicksand", sans-serif',
+          fredoka: '"Fredoka", sans-serif',
+          sniglet: '"Sniglet", cursive',
+          baloo: '"Baloo 2", cursive',
+        };
+        const selectedFamily = fontFamilies[mugFont] || '"Quicksand", sans-serif';
+        actx.font = `800 58px ${selectedFamily}`;
         actx.textAlign = 'center';
         actx.textBaseline = 'middle';
         actx.fillStyle = '#1E2942';
@@ -558,7 +567,7 @@ export const MugVisualPreview: React.FC<MugVisualPreviewProps> = ({
           <div className="absolute inset-0 flex items-center justify-center bg-[#F3E8E8]/40">
             <img
               src={SCENES[activeSceneId].src}
-              alt={petName || 'Petozzy Mug'}
+              alt={petName || 'Pelutassa Mug'}
               className="w-full h-full object-cover opacity-80"
               referrerPolicy="no-referrer"
             />
@@ -593,7 +602,7 @@ export const MugVisualPreview: React.FC<MugVisualPreviewProps> = ({
                 onClick={() => setScene(sKey)}
                 className={`py-1.5 px-2 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer truncate ${
                   isActive
-                    ? 'bg-[#8E759E] text-white border-[#8E759E]'
+                    ? 'bg-[#623E75] text-white border-[#623E75]'
                     : 'bg-[#F3E8E8]/40 text-[#17284E] border-[#D3C7DE] hover:bg-[#D3C7DE]/45'
                 }`}
               >

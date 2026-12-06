@@ -167,7 +167,7 @@ export default function SheetTrackingPage({ initialOrderCode }: SheetTrackingPag
         {/* Header Search Section */}
         <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#D3C7DE] shadow-sm text-center space-y-6">
           <div className="w-14 h-14 rounded-2xl bg-[#C3D1E2]/45 text-[#17284E] flex items-center justify-center mx-auto border border-[#C3D1E2]">
-            <Package className="w-7 h-7 text-[#8E759E]" />
+            <Package className="w-7 h-7 text-[#623E75]" />
           </div>
 
           <div className="space-y-2">
@@ -175,13 +175,13 @@ export default function SheetTrackingPage({ initialOrderCode }: SheetTrackingPag
               Localitza el teu enviament
             </h1>
             <p className="text-sm sm:text-base text-[#17284E]/75 font-medium max-w-lg mx-auto">
-              Introdueix el teu codi de seguiment per consultar en temps real l'estat actualitzat de la teva tassa personalitzada Petozzy.
+              Introdueix el teu codi de seguiment per consultar en temps real l'estat actualitzat de la teva tassa personalitzada Pelutassa.
             </p>
           </div>
 
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto pt-2">
             <div className="relative flex-1">
-              <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#8E759E]">
+              <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#623E75]">
                 <Search className="w-4 h-4" />
               </span>
               <input
@@ -189,13 +189,13 @@ export default function SheetTrackingPage({ initialOrderCode }: SheetTrackingPag
                 value={trackingCode}
                 onChange={(e) => setTrackingCode(e.target.value)}
                 placeholder="Ex: PTZ-1042 o codi de comanda..."
-                className="w-full pl-11 pr-4 py-3.5 text-sm font-mono font-bold text-[#17284E] rounded-2xl border border-[#D3C7DE] bg-[#F3E8E8]/35 focus:outline-none focus:ring-2 focus:ring-[#8E759E]"
+                className="w-full pl-11 pr-4 py-3.5 text-sm font-mono font-bold text-[#17284E] rounded-2xl border border-[#D3C7DE] bg-[#F3E8E8]/35 focus:outline-none focus:ring-2 focus:ring-[#623E75]"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="px-8 py-3.5 bg-[#8E759E] hover:bg-[#7A5F8A] disabled:bg-slate-400 text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md transition-all cursor-pointer whitespace-nowrap"
+              className="px-8 py-3.5 bg-[#623E75] hover:bg-[#4A2557] disabled:bg-slate-400 text-white text-xs font-bold uppercase tracking-wider rounded-2xl shadow-md transition-all cursor-pointer whitespace-nowrap"
             >
               {loading ? 'Cercant...' : 'Cercar'}
             </button>
@@ -211,7 +211,7 @@ export default function SheetTrackingPage({ initialOrderCode }: SheetTrackingPag
                   onClick={() => handleQuickSelect(code)}
                   className={`px-3 py-1 rounded-full font-mono font-bold transition-colors cursor-pointer ${
                     (orderData?.tracking_code || orderData?.code)?.toLowerCase() === code.toLowerCase()
-                      ? 'bg-[#8E759E] text-white'
+                      ? 'bg-[#623E75] text-white'
                       : 'bg-[#F3E8E8] text-[#17284E] hover:bg-[#D3C7DE]'
                   }`}
                 >
@@ -229,92 +229,96 @@ export default function SheetTrackingPage({ initialOrderCode }: SheetTrackingPag
           )}
         </div>
 
-        {/* Results Card */}
+        {/* Order Details Display Card */}
         {orderData && (
-          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D3C7DE] shadow-md space-y-8 animate-fadeIn">
-            {/* Top Status Badge & Code */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#D3C7DE]/60">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#8E759E]">
-                  Codi de Seguiment
-                </p>
-                <p className="text-xl sm:text-2xl font-mono font-black text-[#17284E]">
-                  {orderData.tracking_code || orderData.code || trackingCode}
-                </p>
-                {clientName && (
-                  <p className="text-xs font-semibold text-[#17284E]/75 mt-1 flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-[#8E759E]" />
-                    <span>Client: {clientName}</span>
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#D3C7DE] shadow-sm space-y-8 animate-fadeIn">
+            {/* Status Top Banner */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#D3C7DE]/60">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 rounded-2xl bg-[#F3E8E8] text-[#623E75] flex items-center justify-center shrink-0 border border-[#D3C7DE]">
+                  <StatusIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#623E75]">
+                    Estat actual
                   </p>
-                )}
+                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#17284E]">
+                    {statusLabel}
+                  </h2>
+                </div>
               </div>
 
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#C3D1E2]/40 border border-[#C3D1E2] text-xs font-bold text-[#17284E]">
-                <StatusIcon className="w-4 h-4 text-[#8E759E]" />
-                <span>{statusLabel}</span>
+              <div className="px-4 py-2 bg-[#F3E8E8]/60 rounded-2xl border border-[#D3C7DE] text-right">
+                <p className="text-[11px] font-bold text-[#17284E]/70">Codi de comanda</p>
+                <p className="text-base font-mono font-black text-[#17284E]">
+                  {orderData.tracking_code || orderData.code}
+                </p>
               </div>
             </div>
 
-            {/* Visual Progress Bar (Timeline) */}
-            <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-[#17284E]/80">
-                <span>Estat del Progrés</span>
-                <span className="font-mono text-[#17284E]">{progressPercentage}%</span>
+            {/* Client and Metadata */}
+            {clientName && (
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#17284E]/80 bg-[#F3E8E8]/30 px-4 py-3 rounded-2xl border border-[#D3C7DE]/50">
+                <User className="w-3.5 h-3.5 text-[#623E75]" />
+                <span>Client: <strong className="text-[#17284E]">{clientName}</strong></span>
               </div>
+            )}
 
-              <div className="w-full h-3.5 bg-[#F3E8E8] rounded-full overflow-hidden p-0.5 border border-[#D3C7DE]/60">
+            {/* Progress Bar */}
+            <div className="space-y-3">
+              <div className="flex justify-between text-xs font-bold text-[#17284E]">
+                <span>Preparació artesanal</span>
+                <span>Forn & Esmalt</span>
+                <span>En trànsit</span>
+                <span>Entrega a casa</span>
+              </div>
+              <div className="w-full h-3 bg-[#F3E8E8] rounded-full overflow-hidden p-0.5 border border-[#D3C7DE]/60">
                 <div
-                  className={`h-full rounded-full transition-all duration-700 ${progressColor}`}
+                  className={`h-full rounded-full transition-all duration-1000 ${progressColor}`}
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
-
-              <div className="flex justify-between text-[11px] font-semibold text-[#17284E]/70 pt-1">
-                <span>En magatzem (10%)</span>
-                <span>En trànsit (50%)</span>
-                <span>Lliurat (100%)</span>
-              </div>
             </div>
 
-            {/* Details Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#F3E8E8]/40 border border-[#D3C7DE]/60 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white text-[#8E759E] flex items-center justify-center border border-[#D3C7DE] shrink-0">
-                  <MapPin className="w-5 h-5" />
+            {/* Route & ETA Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+              <div className="p-4 rounded-2xl bg-[#F3E8E8]/35 border border-[#D3C7DE]/60 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#623E75] flex items-center justify-center border border-[#D3C7DE] shrink-0">
+                  <Warehouse className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E759E]">Origen</p>
-                  <p className="text-sm font-bold text-[#17284E] mt-0.5">{origin}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#623E75]">Origen</p>
+                  <p className="text-xs font-bold text-[#17284E] mt-0.5">{origin}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F3E8E8]/40 border border-[#D3C7DE]/60 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white text-[#8E759E] flex items-center justify-center border border-[#D3C7DE] shrink-0">
+              <div className="p-4 rounded-2xl bg-[#F3E8E8]/35 border border-[#D3C7DE]/60 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#623E75] flex items-center justify-center border border-[#D3C7DE] shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E759E]">Destí</p>
-                  <p className="text-sm font-bold text-[#17284E] mt-0.5">{destination}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#623E75]">Destí</p>
+                  <p className="text-xs font-bold text-[#17284E] mt-0.5">{destination}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F3E8E8]/40 border border-[#D3C7DE]/60 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white text-[#8E759E] flex items-center justify-center border border-[#D3C7DE] shrink-0">
+              <div className="p-4 rounded-2xl bg-[#F3E8E8]/35 border border-[#D3C7DE]/60 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#623E75] flex items-center justify-center border border-[#D3C7DE] shrink-0">
                   <Calendar className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E759E]">Data prevista (ETA)</p>
-                  <p className="text-sm font-bold text-[#17284E] mt-0.5">{eta}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#623E75]">Data prevista (ETA)</p>
+                  <p className="text-xs font-bold text-[#17284E] mt-0.5">{eta}</p>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F3E8E8]/40 border border-[#D3C7DE]/60 flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white text-[#8E759E] flex items-center justify-center border border-[#D3C7DE] shrink-0">
+              <div className="p-4 rounded-2xl bg-[#F3E8E8]/35 border border-[#D3C7DE]/60 flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-white text-[#623E75] flex items-center justify-center border border-[#D3C7DE] shrink-0">
                   <Truck className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E759E]">Ubicació actual</p>
-                  <p className="text-sm font-bold text-[#17284E] mt-0.5">{location}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#623E75]">Ubicació actual</p>
+                  <p className="text-xs font-bold text-[#17284E] mt-0.5">{location}</p>
                 </div>
               </div>
             </div>

@@ -127,7 +127,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                   <button
                     type="button"
                     onClick={() => toggleCardView(prod.id)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#8E759E] hover:text-[#17284E] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#623E75] hover:text-[#17284E] cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>
@@ -140,14 +140,14 @@ export const Catalog: React.FC<CatalogProps> = ({
                     onClick={() => setComparingProduct(prod)}
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-[#17284E] bg-[#F3E8E8]/60 hover:bg-[#F3E8E8] px-2.5 py-1 rounded-full border border-[#D3C7DE] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <Palette className="w-3 h-3 text-[#8E759E]" />
+                    <Palette className="w-3 h-3 text-[#623E75]" />
                     <span>5 colors</span>
                   </button>
                 </div>
 
                 <div className="flex-1 flex flex-col">
                   {/* Unboxed quiet metadata */}
-                  <p className="text-[11px] font-semibold text-[#8E759E] mb-1">
+                  <p className="text-[11px] font-semibold text-[#623E75] mb-1">
                     {prod.tag[currentLang]} · {prod.breed[currentLang]}
                   </p>
 
@@ -155,7 +155,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                     <h2 className="text-base font-bold text-[#17284E]">
                       Tassa {prod.petName}
                     </h2>
-                    <span className="text-base font-extrabold text-[#8E759E] font-mono tabular-nums">
+                    <span className="text-base font-extrabold text-[#623E75] font-mono tabular-nums">
                       {prod.price.toFixed(2)} €
                     </span>
                   </div>
@@ -181,7 +181,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                             onClick={() => handleColorChange(prod.id, col)}
                             className={`w-6 h-6 rounded-full transition-all cursor-pointer border border-black/10 ${
                               isSelected
-                                ? 'scale-120 ring-2 ring-offset-2 ring-[#8E759E]'
+                                ? 'scale-120 ring-2 ring-offset-2 ring-[#623E75]'
                                 : 'hover:scale-110 opacity-90'
                             }`}
                             style={{ backgroundColor: col.hex }}
@@ -198,7 +198,7 @@ export const Catalog: React.FC<CatalogProps> = ({
                     <button
                       type="button"
                       onClick={() => handleAddProductToCart(prod)}
-                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#8E759E] hover:bg-[#7A5F8A] text-white text-xs font-bold rounded-full shadow-xs transition-all cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#623E75] hover:bg-[#4A2557] text-white text-xs font-bold rounded-full shadow-xs transition-all cursor-pointer"
                     >
                       {isAdded ? (
                         <>

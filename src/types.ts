@@ -62,6 +62,7 @@ export interface CartItem {
   interiorColor: PastelColor;
   petName: string;
   photoUrl?: string;
+  fontStyle?: string;
   quantity: number;
 }
 

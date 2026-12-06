@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { Language, ContactFormData } from '../types';
 import { TRANSLATIONS, PASTEL_COLORS } from '../data/translations';
-import { PetozzyLogo } from './PetozzyLogo';
+import { PelutassaLogo } from './PelutassaLogo';
 
 interface ContactProps {
   currentLang: Language;
@@ -66,7 +66,7 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[Petozzy Contacte] ${activeTopicLabel} · ${formData.name}`,
+          _subject: `[Pelutassa Contacte] ${activeTopicLabel} · ${formData.name}`,
           topic: activeTopicLabel,
           name: formData.name,
           email: formData.email,
@@ -147,11 +147,11 @@ export const Contact: React.FC<ContactProps> = ({ currentLang }) => {
           <div className="lg:col-span-5 space-y-5">
             <div className="bg-[#C3D1E2] p-6 rounded-3xl border border-[#AEBFD4] shadow-xs flex items-center gap-4">
               <div className="bg-[#EBF2FF] p-1 rounded-2xl shadow-xs border border-[#AEBFD4] overflow-hidden shrink-0">
-                <PetozzyLogo size="md" showText={false} />
+                <PelutassaLogo size="md" showText={false} />
               </div>
               <div>
                 <h2 className="text-lg font-black tracking-wider text-[#1E324B] uppercase">
-                  PETOZZY
+                  PELUTASSA
                 </h2>
                 <p className="text-xs font-bold text-[#243B53]">
                   {t.customizer.guaranteeNote}

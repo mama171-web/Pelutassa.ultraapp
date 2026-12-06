@@ -54,7 +54,7 @@ interface BotCopy {
 const COPY: Record<Language, BotCopy> = {
   ca: {
     botName: 'PetoBot IA',
-    botRole: 'Assistent intel·ligent perrit robot Petozzy',
+    botRole: 'Assistent intel·ligent perrit robot Pelutassa',
     greetingBubble: 'Pregunta’m el que vulguis!',
     welcomeMessage:
       'Bup-bup! Soc en PetoBot, conectat amb intel·ligència artificial Gemini de Google. Pregunta’m sobre races de mascotes, esmalts ceràmics a 800 °C, comandes o recomanacions de disseny!',
@@ -81,7 +81,7 @@ const COPY: Record<Language, BotCopy> = {
   },
   pt: {
     botName: 'PetoBot IA',
-    botRole: 'Assistente inteligente cão-robô Petozzy',
+    botRole: 'Assistente inteligente cão-robô Pelutassa',
     greetingBubble: 'Pergunte o que quiser!',
     welcomeMessage:
       'Au-au! Sou o PetoBot, conectado com inteligência artificial Gemini. Pergunte sobre raças, esmaltes cerâmicos a 800 °C, pedidos ou dicas de personalização!',
@@ -108,7 +108,7 @@ const COPY: Record<Language, BotCopy> = {
   },
   es: {
     botName: 'PetoBot IA',
-    botRole: 'Asistente inteligente perrito robot Petozzy',
+    botRole: 'Asistente inteligente perrito robot Pelutassa',
     greetingBubble: '¡Pregúntame lo que quieras!',
     welcomeMessage:
       '¡Guau-guau! Soy PetoBot, conectado con inteligencia artificial Gemini. Pregúntame sobre razas, esmaltes cerámicos a 800 °C, pedidos o recomendaciones de diseño.',
@@ -311,10 +311,10 @@ export const RobotDogChatbot: React.FC<RobotDogChatbotProps> = ({
           sender: 'bot',
           text:
             currentLang === 'pt'
-              ? 'Au! Tive um pequeno soluço de conexão com a IA, mas estou aqui. Como posso ajudar com sua caneca Petozzy?'
+              ? 'Au! Tive um pequeno soluço de conexão com a IA, mas estou aqui. Como posso ajudar com sua caneca Pelutassa?'
               : currentLang === 'es'
-                ? '¡Guau! He tenido un pequeño despiste de conexión con la IA, pero sigo aquí. ¿Cómo puedo ayudarte con tu taza Petozzy?'
-                : 'Bup! He tingut un petit despist de connexió amb la IA, però segueixo aquí. Com puc ajudar-te amb la teva tassa Petozzy?',
+                ? '¡Guau! He tenido un pequeño despiste de conexión con la IA, pero sigo aquí. ¿Cómo puedo ayudarte con tu taza Pelutassa?'
+                : 'Bup! He tingut un petit despist de connexió amb la IA, però segueixo aquí. Com puc ajudar-te amb la teva tassa Pelutassa?',
           action: {
             label: c.actions.goCustomizer,
             onClick: () => {

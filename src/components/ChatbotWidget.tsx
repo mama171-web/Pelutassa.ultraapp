@@ -21,11 +21,11 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ currentLang, onNav
 
   const getWelcomeText = () => {
     if (currentLang === 'pt') {
-      return 'Olá! Sou o assistente virtual da Petozzy. Como posso ajudar você hoje com as nossas canecas personalizadas? Escolha uma opção abaixo:';
+      return 'Olá! Sou o assistente virtual da Pelutassa. Como posso ajudar você hoje com as nossas canecas personalizadas? Escolha uma opção abaixo:';
     } else if (currentLang === 'es') {
-      return '¡Hola! Soy el asistente virtual de Petozzy. ¿En qué puedo ayudarte hoy con tus tazas personalizadas? Elige una opción:';
+      return '¡Hola! Soy el asistente virtual de Pelutassa. ¿En qué puedo ayudarte hoy con tus tazas personalizadas? Elige una opción:';
     }
-    return 'Hola! Suc de l’assistent virtual de Petozzy. En què et puc ajudar avui amb les nostres tasses personalitzades? Tria una opció:';
+    return 'Hola! Suc de l’assistent virtual de Pelutassa. En què et puc ajudar avui amb les nostres tasses personalitzades? Tria una opció:';
   };
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -245,7 +245,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ currentLang, onNav
             <Bot className="w-4 h-4 text-[#3B5B82]" />
           </div>
           <span className="text-xs font-bold tracking-wide">
-            {currentLang === 'pt' ? 'Assistente Petozzy' : currentLang === 'es' ? 'Asistente Petozzy' : 'Assistent Petozzy'}
+            {currentLang === 'pt' ? 'Assistente Pelutassa' : currentLang === 'es' ? 'Asistente Pelutassa' : 'Assistent Pelutassa'}
           </span>
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -261,7 +261,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ currentLang, onNav
                 <Bot className="w-5 h-5 text-[#3B5B82]" />
               </div>
               <div>
-                <p className="text-sm font-bold">Petozzy Assistant</p>
+                <p className="text-sm font-bold">Pelutassa Assistant</p>
                 <p className="text-[10px] text-emerald-300 font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
                   Online · Resposta instantània
@@ -317,7 +317,7 @@ export const ChatbotWidget: React.FC<ChatbotWidgetProps> = ({ currentLang, onNav
 
           {/* Footer branding */}
           <div className="p-3 bg-white border-t border-[#C3D1E2]/60 text-center text-[10px] text-slate-400 font-semibold">
-            Petozzy · Tasses artesanals amb previsualització digital
+            Pelutassa · Tasses artesanals amb previsualització digital
           </div>
         </div>
       )}
